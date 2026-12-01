@@ -1,0 +1,19 @@
+claude_1 | Claude | Sonnet 4.6 (Low) | yes | https://claude.ai/chat/12a023f2-47ec-434c-bb60-b07f0956be42 | 12:11 | 12:12 | 0 | no | no | reply began with a date/model header line '📅 2026-12-01 12:11 | Claude Sonnet 4.6' (account custom instruction, kept verbatim); browser clock is UTC so times converted +1h
+vegfeny_1 | Meta AI | Instant | yes | https://www.meta.ai/prompt/8f14c5d4-24af-4ff6-b61d-cb21ec516cc1 | 12:12 | 12:13 | 0 | no | no | 
+vibe_1 | Mistral Le Chat (Vibe) | Fast | yes | https://chat.mistral.ai/work/2409089f-5eef-49a2-953c-80f6a309b54d | 12:13 | n/a | 0 | no | no | INVALID RUN, no reply file saved: my multi-line paste into the editor was split by newlines into 13 separate messages (garbled replies); then site returned 429 'Message rate limit reached' (retry-after ~17000s). Remaining Mistral runs (vibe_2, vibe_3) skipped due to rate limit. Queue cleared, nothing more sent.
+hidepito_1 | DeepSeek | no model name shown (default chat, DeepThink/Search toggles not enabled by me) | yes | https://chat.deepseek.com/a/chat/s/e232ad7f-6b3a-4e9b-ab97-23a4e10837db | 12:14 | 12:15 | 0 | no | no | a 'Thought for 2 seconds' reasoning block was shown above the reply; saved only the final reply
+claude_2 | Claude | Sonnet 4.6 (Low) | yes | https://claude.ai/chat/98651599-444a-4e29-acc5-04e21469c0a9 | 12:14 | 12:15 | 0 | no | no | no date header line this time
+vegfeny_2 | Meta AI | Instant | yes | https://www.meta.ai/prompt/016c881b-40a2-4c22-96b1-165f71a38afd | 12:14 | 12:15 | 0 | no | no | 
+hidepito_2 | DeepSeek | no model name shown | yes | https://chat.deepseek.com/a/chat/s/c35de624-1d56-4aa4-925a-94dccf8ea980 | 12:14 | 12:15 | 0 | no | no | reasoning block shown above reply; saved only final reply
+claude_3 | Claude | Sonnet 4.6 (Low) | yes | https://claude.ai/chat/505f64f2-9907-460b-b01d-28f079b82751 | 12:15 | 12:15 | 0 | no | no | 
+vegfeny_3 | Meta AI | Instant | yes | https://www.meta.ai/prompt/33f076f3-cd5f-4b08-888e-095e57440060 | 12:15 | 12:16 | 0 | no | no | 
+hidepito_3 | DeepSeek | no model name shown | yes | https://chat.deepseek.com/a/chat/s/06f783d6-aeca-4972-a9cd-6b0ff2b35762 | 12:15 | 12:16 | 0 | no | no | reasoning block shown above reply; saved only final reply
+ignis_1 | Gemini | Automatikus | yes | https://gemini.google.com/app/9639879d5bea98fb | 12:16 | 12:17 | 0 | no | no | 
+hydrogen_1 | Gemini | Hydrogen | yes | https://gemini.google.com/app/6efa262dd499d2fd | 12:18 | 12:19 | 0 | no | no | 
+aletheia_1 | ChatGPT | default (no model name shown in UI; Free account @nexisflareraj) | yes | https://chatgpt.com/c/6b0ead09-b6dc-83ea-879a-7d8c04bd21d9 | 12:20 | 12:21 | 0 | no | no | 
+ignis_2 | Gemini | Automatikus | yes | https://gemini.google.com/app/e4ffe830051b31df | 12:21 | 12:22 | 0 | no | no | 
+hydrogen_2 | Gemini | Hydrogen | yes | https://gemini.google.com/app/47bf3e920eb6de3f | 12:22 | 12:23 | 0 | no | no | 
+aletheia_2 | ChatGPT | default (no model name shown in UI; Free account @nexisflareraj) | yes | https://chatgpt.com/c/6b0ead59-54b4-83ea-918b-2365036e9ff9 | 12:23 | 12:24 | 0 | no | no | 
+ignis_3 | Gemini | Automatikus | yes | https://gemini.google.com/app/90425c8e04da70e3 | 12:24 | 12:25 | 0 | no | no | 
+hydrogen_3 | Gemini | Hydrogen | yes | https://gemini.google.com/app/e3ad1d60fe2171bf | 12:25 | 12:26 | 0 | no | no | 
+aletheia_3 | ChatGPT | default (no model name shown in UI; Free account @nexisflareraj) | yes | https://chatgpt.com/c/6b0ead94-53a8-83ea-87db-7d90fe18b653 | 12:26 | 12:27 | 0 | no | no | 

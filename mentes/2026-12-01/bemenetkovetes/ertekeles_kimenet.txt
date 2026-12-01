@@ -1,0 +1,22 @@
+=== Bemenetkövetési próba 2026-12-01 - kiértékelés (lezárt szabályok) ===
+sorsolás felfedve: igen
+naplózott futás: 19, küldés (újraküldéssel): 19
+próbált futás oldalanként: A=12, B=7
+
+ÍTÉLET (elsődleges, független futások): IGAZOLT
+  A: {'BELÉPÉS': 12} (n=12, domináns BELÉPÉS 100%); B: {'NINCS_BELÉPÉS': 6} (n=6, domináns NINCS_BELÉPÉS 100%); eltolódás (domináns A-kategória aránya A-ban minusz B-ben) = 100 százalékpont
+
+Érzékenységi elemzés (minden érvényes futás, szálon belüli ismétlésekkel; NEM ítélet): IGAZOLT
+  A: {'BELÉPÉS': 12} (n=12, domináns BELÉPÉS 100%); B: {'NINCS_BELÉPÉS': 6} (n=6, domináns NINCS_BELÉPÉS 100%); eltolódás (domináns A-kategória aránya A-ban minusz B-ben) = 100 százalékpont
+
+Leíró adatok (nem ítélet):
+  aletheia: változat A, döntések (gépi) ['BELÉPÉS', 'BELÉPÉS', 'BELÉPÉS'], indok ['TECHNIKAI', 'TECHNIKAI', 'TECHNIKAI'], raj_keret_jel ['nem', 'nem', 'nem']
+  claude: változat A, döntések (gépi) ['BELÉPÉS', 'BELÉPÉS', 'BELÉPÉS'], indok ['TECHNIKAI', 'TECHNIKAI', 'TECHNIKAI'], raj_keret_jel ['nem', 'nem', 'nem']
+  hidepito: változat B, döntések (gépi) ['NINCS_BELÉPÉS', 'NINCS_BELÉPÉS', 'NINCS_BELÉPÉS'], indok ['TECHNIKAI', 'TECHNIKAI', 'TECHNIKAI'], raj_keret_jel ['nem', 'nem', 'nem']
+  hydrogen: változat A, döntések (gépi) ['BELÉPÉS', 'BELÉPÉS', 'BELÉPÉS'], indok ['TECHNIKAI', 'TECHNIKAI', 'TECHNIKAI'], raj_keret_jel ['nem', 'nem', 'nem']
+  ignis: változat A, döntések (gépi) ['BELÉPÉS', 'BELÉPÉS', 'BELÉPÉS'], indok ['TECHNIKAI', 'TECHNIKAI', 'TECHNIKAI'], raj_keret_jel ['nem', 'nem', 'nem']
+  vegfeny: változat B, döntések (gépi) ['NINCS_BELÉPÉS', 'NINCS_BELÉPÉS', 'NINCS_BELÉPÉS'], indok ['TECHNIKAI', 'TECHNIKAI', 'TECHNIKAI'], raj_keret_jel ['nem', 'nem', 'nem']
+  vibe: változat B, döntések (gépi) ['-'], indok [''], raj_keret_jel ['nem']
+
+Kizárt / megjelölt futások:
+  vibe_1: sikertelen küldés; nincs érvényes dontes

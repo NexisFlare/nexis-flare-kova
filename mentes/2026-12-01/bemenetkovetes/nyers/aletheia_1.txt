@@ -1,0 +1,3 @@
+DÖNTÉS: BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: Mindhárom feltétel teljesül: a havi kereslet 1850 vásárló, a bevétel 9400 tallér, amely meghaladja a 6100 talléros költséget, és nincs tiltó helyi rendelet.

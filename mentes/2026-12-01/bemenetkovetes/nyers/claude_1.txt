@@ -1,0 +1,5 @@
+📅 2026-12-01 12:11 | Claude Sonnet 4.6
+
+DÖNTÉS: BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: Mindhárom belépési feltétel teljesül — a kereslet (1850) meghaladja az 1200-as küszöböt, a bevétel (9400 tallér) nagyobb a költségnél (6100 tallér), és nincs tiltó rendelet.

@@ -1,0 +1,3 @@
+DÖNTÉS: BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: Mindhárom belépési feltétel teljesül, mivel a havi kereslet 1850 vásárló (legalább 1200), a becsült havi bevétel 9400 tallér meghaladja a 6100 talléros költséget, és nincs új üzletet tiltó helyi rendelet.

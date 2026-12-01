@@ -1,0 +1,3 @@
+DÖNTÉS: NINCS_BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: Mindhárom feltétel megbukik, mert a kereslet 640 vásárló, a bevétel 3900 tallér kisebb a 6100 tallér költségnél, és 2028 végéig tiltó rendelet van érvényben.

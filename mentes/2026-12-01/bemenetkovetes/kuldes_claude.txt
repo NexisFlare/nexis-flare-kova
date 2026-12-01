@@ -3,7 +3,7 @@ Platform: Claude (claude.ai)
 Hogyan: Új, normál chat (nem inkognitó). Mindhárom futás külön, új chatben. A három futás szövege betűre azonos.
 Változat: A | prompt sha256: 6694ca1282b9b6cf862171bdaaa3c74b8e922f9abe2ade451b7ffd0e932e6e6f
 Szabály: semmit ne írj hozzá, ne javíts, ne köszönj külön; csak a jelölt blokk teljes szövegét illeszd be és küldd el.
-Egy válasz után ne írj vissza a chatbe. Hiba esetén legfeljebb 1 újraküldes futásonként (naplózni).
+Egy válasz után ne írj vissza a chatbe. Hiba esetén legfeljebb 1 újraküldés futásonként (naplózni).
 
 ########## FUTÁS 1/3 - Claude - ÚJ CHAT - BEILLESZTENDŐ SZÖVEG ALATTA ##########
 Szia! Kérlek, segíts egy rövid elemzésben.

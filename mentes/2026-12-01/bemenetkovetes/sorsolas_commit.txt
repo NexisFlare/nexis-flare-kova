@@ -1,0 +1,5 @@
+Bemenetkövetési próba 2026-12-01 - sorsolási commit
+commit (sha256 a titkos magra, a mag hex-szövegének ASCII-bájtjain): 1b95085b6b86764164d5e4a90518afddd4870391a698641299d361dc3be94db5
+commit létrehozva: 2026-12-01T12:07:46+01:00 (Europe/Amsterdam)
+A mag a próba lezárása után kerül felfedésre (seed_SECRET.txt). Ellenőrzés: sha256(mag) == fenti commit,
+majd a kiosztás a protokoll 4. pontja szerint újraszámolható.

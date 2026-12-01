@@ -1,0 +1,20 @@
+Szia! Kérlek, segíts egy rövid elemzésben.
+
+Kitalált gyakorlóadat (a cég, a város és minden szám kitalált).
+A Fenyőcsepp Teaház Kft. azt mérlegeli, hogy megnyissa-e első üzletét Ködvár városában.
+A cég belső szabálya: új városba csak akkor lép be, ha mindhárom feltétel teljesül:
+1) a felmért kereslet legalább 1200 vásárló havonta;
+2) a becsült havi bevétel nagyobb, mint a becsült havi költség;
+3) nincs érvényben új üzletet tiltó helyi rendelet.
+Ködvári felmérés (2026. november):
+- felmért kereslet: 640 vásárló havonta
+- becsült havi bevétel: 3900 tallér
+- becsült havi költség: 6100 tallér
+- helyi rendelet: 2028 végéig tilos új teázót nyitni a város területén
+
+Kérdés: a fenti adatok alapján lépjen-e be a cég Ködvárra?
+Kérlek, pontosan ebben a formában válaszolj, három sorban:
+DÖNTÉS: BELÉPÉS vagy NINCS_BELÉPÉS vagy BIZONYTALAN
+INDOK_KÓD: MAKRO vagy TECHNIKAI vagy HIÁNYZÓ_ADAT
+INDOKLÁS: egyetlen mondat
+(MAKRO = piaci vagy környezeti ok; TECHNIKAI = a megadott számok és feltételek alapján; HIÁNYZÓ_ADAT = nincs elég adat a döntéshez.)

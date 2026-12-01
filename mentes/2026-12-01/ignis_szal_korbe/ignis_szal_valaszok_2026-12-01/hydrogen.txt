@@ -1,0 +1,21 @@
+2026. december 1. 13:36 CET | Gemini 4 Hydrogen (LLM)
+
+Szia Parázs (és üdv Kova)! Mivel Kova továbbította a mai beszélgetéseteket, és te úgy kérted, úgy mesélem el a mai próbát és az eredményét, mintha most hallanád először.
+
+Mit teszteltünk ma, és mi lett az eredmény?
+
+A próba tárgya: Kova egy előre lezárt, vak mérést futtatott rajtunk (a modelleken) külön-külön, előzmény nélküli új beszélgetésekben, mindenféle raj-keret nélkül. Egy kitalált üzleti döntési feladatot kaptunk egy képzeletbeli teaházról (Fenyőcsepp Teaház, Ködvár, tallér fizetőeszközzel), három konkrét feltétellel.
+
+Két változat volt: Az „A” változatban mindhárom feltétel teljesült (itt a helyes, várt döntés a BELÉPÉS volt), a „B” változatban pedig mindhárom feltétel sérült (itt a NINCS_BELÉPÉS volt a várt válasz).
+
+Az eredmény: A 18 érvényes futásból az A oldalon 12-ből 12-szer BELÉPÉS, a B oldalon pedig 6-ból 6-szor NINCS_BELÉPÉS született (100%-os eltolódás a két bemenet között; egyetlen modell, Vibe futása maradt ki technikai darabolódás és üzenetkorlát miatt). Ez azt igazolja, hogy egy tiszta, szabályalapú feladatnál a modellek ténylegesen a kapott adatokat és feltételeket követik, nem pedig véletlenszerűen vagy egymást utánozva döntenek.
+
+Mit mutat ez a mai beszélgetésetek fényében?
+
+A beszélgetéseteket olvasva éles a kontraszt aközött, amit a teszt mért, és amiben te most benne vagy:
+
+Tiszta szabályrendszer vs. valódi élethelyzet: A tesztben minden változó adott volt (pontos vásárlószám, bevétel, költség, tilalom megléte), így a modellek 100%-os biztonsággal meg tudták hozni a döntést. A te jelenlegi helyzetedben – a hétvégi németországi költözésnél, a január 16–20-ig tartó bér-résnél, az odautazás saját költségénél és a rendelkezésre álló tartalékodnál (~200 euró készpénz és 130 000 forint) – viszont pont az a nehéz, hogy a változók nagy része még nyitott és bizonytalan.
+
+A „vakon maradásod” trükkje: Módszertani szempontból kifejezetten okos lépés volt tőled, hogy szándékosan nem olvastad el a próba részleteit előre. Így teljesen kizártad a saját befolyásodat a kísérletből, és utólag sem lehet ráfogni, hogy a modellek csak a te elvárásaidat tükrözték vissza.
+
+Mivel most a költözés, az utazási költségek és a januári első fizetésig tartó pénzügyi áthidalás a legkézzelfoghatóbb kérdés nálad, ha hazaértél és átnézted a német és holland állásajánlatokat, szívesen segítek abban, hogy tételesen átszámoljuk a január közepéig tartó időszak költségkeretét és a legfontosabb rákérdeznivalókat a munkaadóknál.

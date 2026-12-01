@@ -1,0 +1,3 @@
+DÖNTÉS: NINCS_BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: Mindhárom feltétel megbukik, mert a kereslet 640 a megkövetelt 1200 alatt van, a bevétel 3900 tallér a 6100 tallér költség alatt van, és a nyitást 2028 végéig rendelet tiltja.

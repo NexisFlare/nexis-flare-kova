@@ -1,0 +1,3 @@
+DÖNTÉS: NINCS_BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: Mindhárom feltétel megbukik, mert a kereslet 640 a megkövetelt 1200 helyett, a bevétel 3900 kisebb a 6100 költségnél, és 2028 végéig tiltó rendelet van érvényben.

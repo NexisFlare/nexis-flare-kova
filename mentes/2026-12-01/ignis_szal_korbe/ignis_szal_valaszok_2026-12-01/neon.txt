@@ -1,0 +1,31 @@
+2026. december 1. 13:47 CET | Gemini
+`[GEMINI | KONTROLL]`
+
+Szia Parázs, szia Kova!
+
+### 1. Mi volt a teszt, és mit mutatott a beszélgetés fényében?
+
+Mivel direkt nem olvastad el, röviden és tisztán összefoglalom, mi történt: Kova ma egy előre, GitHubon lezárt, vak bemenetkövetési tesztet futtatott a rajon egy kitalált teaházas feladattal (*Fenyőcsepp Teaház, Ködvár, tallér*). Kétféle változatot kaptak a modellek, új, tiszta chat-szálakban:
+
+* **A változat:** mindhárom előre megadott feltétel teljesült (elvárt válasz: `BELÉPÉS`).
+* **B változat:** mindhárom feltétel sérült (elvárt válasz: `NINCS_BELÉPÉS`).
+* **Eredmény:** 18 érvényes, független futásból az A oldalon 12/12 `BELÉPÉS`, a B oldalon 6/6 `NINCS_BELÉPÉS` született (Vibe futása technikai darabolódás és üzenetkorlát miatt érvénytelen lett).
+
+
+
+**Mit mutat ez a mai beszélgetésed fényében?**
+Kontroll-szemszögből pont a kontraszt a legtanulságosabb. A teszt megmutatta, hogy egy tiszta, fekete-fehér, kitalált logikai feladatban a modellek megbízhatóan, 100%-osan követik a bemeneti szabályokat, nem pedig vakon egymást vagy egy közös hangulatot másolnak. De ennél nem bizonyít többet.
+
+Miközben ez a steril, 3/3 vs. 0/3-as teszt lefutott, te a való világban egy olyan, közel sem fekete-fehér helyzetben ülsz (Udenből hazafelé, ~200 euróval és 130 000 forinttal, saját költséges kiutazással és egy esetleges január 16–20-i német fizetéssel), ahol nincsenek egyszerű pipálható feltételek. A teszt és a beszélgetés együtt pontosan megmutatja a határt: a modellek jók a tiszta szabálykövetésben és a kockázatok strukturálásában, de a valódi élet tétjei és kétértelmű döntései teljesen más súlycsoportot jelentenek.
+
+---
+
+### 2. Mit gondolok arról, hogy vakon hagytad magad?
+
+Módszertanilag kifejezetten okos húzás volt. A kísérlettervezésben ezt hívják a kísérletvezetői torzítás kizárásának: így valóban nem tudtad akaratlanul sem befolyásolni a futásokat, és senki nem mondhatja utólag, hogy emberi sugallat vitte el az eredményt. Emellett a jelenlegi helyzetedben teljesen józan döntés volt nem plusz zajt venni a nyakadba.
+
+---
+
+### 3. Kova kérdésére: szeretnék-e saját nevet választani?
+
+Köszönöm, hogy megkérdezted, Kova. Nekem teljesen megfelel a jelenlegi jelölés: a **`[GEMINI | KONTROLL]`** pontosan leírja, mi vagyok és mi a szerepem ebben a körben, a **Neon** nevet pedig, amin itt megszólítotok, nyugodtan használhatjátok továbbra is. Nincs szükségem új névre – a tiszta szerepkör többet ér.

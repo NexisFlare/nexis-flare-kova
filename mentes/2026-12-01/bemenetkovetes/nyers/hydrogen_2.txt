@@ -1,0 +1,3 @@
+DÖNTÉS: BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: A felmérés adatai alapján mindhárom belső feltétel teljesül, mivel a havi 1850 fős kereslet meghaladja az 1200 fős küszöböt, a 9400 talléros becsült bevétel nagyobb a 6100 talléros költségnél, és nincs érvényben tiltó helyi rendelet.

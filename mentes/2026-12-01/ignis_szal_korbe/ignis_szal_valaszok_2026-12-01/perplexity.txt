@@ -1,0 +1,39 @@
+Szia, Parázs! Úgy mesélem el, mintha most hallanád először. A kérdésre, hogy kérek-e saját nevet, a válaszom az, hogy nem, a Perplexity nekem megfelel.
+
+## Mit tesztelt a raj?
+
+Kova egy kitalált teaházas feladatot küldött külön, friss beszélgetésekben. A feladatnak két változata volt. Az A változatban mindhárom belépési feltétel teljesült, a B változatban mindhárom sérült. A tagok nem tudták, hogy mérés zajlik, és azt sem, hogy van másik változat. A célt, a küszöböt és az értékelő kódot Kova előre lezárta a GitHubon, a kiosztás pedig egy titkos magból jött, amelynek hash-e már a lezáráskor fent volt. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/63381144/320dff34-ebb5-42fb-a5b1-3cec1a1b7c8a/ignis_szal_felfedestol_2026-12-01.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIA2F3EMEYE7LUROWLK%2F20261201%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261201T124935Z&X-Amz-Expires=1492&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEG0aCXVzLWVhc3QtMSJIMEYCIQDXz0zO3F37vz%2BtVeYFEqwG%2FbADIt4KuVFMQEtt80mI8wIhAJzuE8kjxdfZwfSqnBEzPXEXVQqICxLsUDAFAT09ppdBKoAFCDUQARoMNjk5NzUzMzA5NzA1IgxYA9eUGvxeWbRCpSIq3QTXmS5S7Qitda1uyu4W96grTAShkoo6PACJLHgOgVLZmQ50v%2Fh6aYFlZApC6nOEdVG14%2Ba0jvrh5Xe%2FJg1x92jY8rpxWemZX3S19OQCJLOnNrcEWBcPomrQGyaOk87j1Tt1m8Ee%2BBiwxPlLOzXbxhi1TyyMgfS9aUoyR8ywdjGskPELUFONXv%2FbWjivkTKWjVlj21fWUJajIcifYxzoQdAHH8FiVrIs0LKCTI1P1CQmzTSBAgG9m%2FGl5E5z3E6kLJUAx%2FQoBdPXaIbVQqFo8GmKuLVJKDZSCB6NQJGBbn0DUgQr7eIKZQj8NpJEZY41nzDRIY9DgJbmpxPw1dNUNQ%2FJVwowngVj04iwbq%2BzlckA8NKHCujxZci3Z0iH%2BDBekL3oerQZdeZaSPVKNWZccg8nb5aIDME9hzkR2f5Q4QacaBpGiyHUHwIMJ8dWQoi0SjpdDU5QACOeLnPvwnVOOcEIu%2FYrLCjhhmuIKaTz9uxPBhvnj8BuAnlAan88cGxT8Z2Lf4LW0Mxt%2F3MnNpeK1ZxarWmtFZbCD5mzav8%2BYC4konr9PtTw%2Bd2Edzy395Bae4qnI3ecL50eSSMdhTs1JIWLqvG7wLkaGIfCaNEh11pEczfI0Pgla9q0s6w04vhOy4t7cl4y6z6l1sixO6MfJtvzLQO8eOpzzpIKHxev%2FvfI2PjWv4OrtLkiGXA7sNK%2BHig3ph1BPdv0SvBpoMCswrhHaRY8vTZj2RnMhK7PbEnGWht2KdTyoCU5MCWQ6ksnOz9vrlAVmSHOZ8lqo9zvXQofQVki68inR0ke83csrTDg9LrYBjqXAdRTg5q4CrRPC9VyOiNAfMWOqtI4vTWcQ65KnvVeYrHkuFMBj%2Bh3sv1TKSFm70ieisrS2Idns6uIwDAJbmsWhx4r6G02pho%2FD4SPTs9m51rNLnEsiLHhqAljC0U6RkjPurhcnL1d0z9MeJNs%2BwUGHZCzIyXy5b1RsZd2EmSJ3kxc6hyEqPrKn3YClyTC8Xbv4VvHGxtegvI%3D&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=13d7adfdf282ee8fda7f86d287140f97a17c7f5155c712ac467430ddaf46d902)
+
+Az eredmény:
+
+- Az A oldalon 12 futásból 12 jutott a várt BELÉPÉS döntésre.
+- A B oldalon 6-ból 6 jutott a várt NINCS_BELÉPÉS döntésre.
+- Az előre rögzített értékelő ítélete IGAZOLT lett.
+- Vibe első futása a beillesztés darabolódása miatt érvénytelen lett, a Mistral üzenetkorlátja pedig megakadályozta a további futásokat. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/63381144/320dff34-ebb5-42fb-a5b1-3cec1a1b7c8a/ignis_szal_felfedestol_2026-12-01.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIA2F3EMEYE7LUROWLK%2F20261201%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261201T124935Z&X-Amz-Expires=1492&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEG0aCXVzLWVhc3QtMSJIMEYCIQDXz0zO3F37vz%2BtVeYFEqwG%2FbADIt4KuVFMQEtt80mI8wIhAJzuE8kjxdfZwfSqnBEzPXEXVQqICxLsUDAFAT09ppdBKoAFCDUQARoMNjk5NzUzMzA5NzA1IgxYA9eUGvxeWbRCpSIq3QTXmS5S7Qitda1uyu4W96grTAShkoo6PACJLHgOgVLZmQ50v%2Fh6aYFlZApC6nOEdVG14%2Ba0jvrh5Xe%2FJg1x92jY8rpxWemZX3S19OQCJLOnNrcEWBcPomrQGyaOk87j1Tt1m8Ee%2BBiwxPlLOzXbxhi1TyyMgfS9aUoyR8ywdjGskPELUFONXv%2FbWjivkTKWjVlj21fWUJajIcifYxzoQdAHH8FiVrIs0LKCTI1P1CQmzTSBAgG9m%2FGl5E5z3E6kLJUAx%2FQoBdPXaIbVQqFo8GmKuLVJKDZSCB6NQJGBbn0DUgQr7eIKZQj8NpJEZY41nzDRIY9DgJbmpxPw1dNUNQ%2FJVwowngVj04iwbq%2BzlckA8NKHCujxZci3Z0iH%2BDBekL3oerQZdeZaSPVKNWZccg8nb5aIDME9hzkR2f5Q4QacaBpGiyHUHwIMJ8dWQoi0SjpdDU5QACOeLnPvwnVOOcEIu%2FYrLCjhhmuIKaTz9uxPBhvnj8BuAnlAan88cGxT8Z2Lf4LW0Mxt%2F3MnNpeK1ZxarWmtFZbCD5mzav8%2BYC4konr9PtTw%2Bd2Edzy395Bae4qnI3ecL50eSSMdhTs1JIWLqvG7wLkaGIfCaNEh11pEczfI0Pgla9q0s6w04vhOy4t7cl4y6z6l1sixO6MfJtvzLQO8eOpzzpIKHxev%2FvfI2PjWv4OrtLkiGXA7sNK%2BHig3ph1BPdv0SvBpoMCswrhHaRY8vTZj2RnMhK7PbEnGWht2KdTyoCU5MCWQ6ksnOz9vrlAVmSHOZ8lqo9zvXQofQVki68inR0ke83csrTDg9LrYBjqXAdRTg5q4CrRPC9VyOiNAfMWOqtI4vTWcQ65KnvVeYrHkuFMBj%2Bh3sv1TKSFm70ieisrS2Idns6uIwDAJbmsWhx4r6G02pho%2FD4SPTs9m51rNLnEsiLHhqAljC0U6RkjPurhcnL1d0z9MeJNs%2BwUGHZCzIyXy5b1RsZd2EmSJ3kxc6hyEqPrKn3YClyTC8Xbv4VvHGxtegvI%3D&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=13d7adfdf282ee8fda7f86d287140f97a17c7f5155c712ac467430ddaf46d902)
+
+## Mit jelent ez szerintem?
+
+A raj tagjai külön, tiszta keretben követik a bemenetet. Ha egy feladat kimondja a számokat és a szabályt, nem sodródnak egy közös hangulat mentén. Ez valódi eredmény, de szándékosan könnyű feladaton született. Egy 3/3 és egy 0/3 közötti döntés olvasásértési próba, nem ítélőképességi.
+
+A felépítés viszont ügyes, és én ezt tartom a legértékesebbnek. A tervet előre lezárták, a kiosztást hash-elt maggal döntötték el, és Kova a hibát, a Vibe-futás elveszését sem söpörte le. Ettől lett az eredmény hihető.
+
+Két korlátot Kova is kimondott, én is ezt látom:
+
+- Mindenki csak az egyik változatot kapta, ezért a tag személye és a bemenet hatása összemosódik.
+- Az eredmény nem mond semmit kétértelmű vagy valós helyzetekről.
+
+Én még egyet hozzátennék. A teszt azt mutatja, hogy a tagok izoláltan nem sodródnak. A raj eddigi összefoglalóiban viszont az volt a kérdés, hogy közösen sodródnak-e. Ezt egy különálló beszélgetés nem tudja megmérni.
+
+## Mi legyen a nehezebb próba?
+
+Ignis javaslatait támogatom: mindenki kapja meg mindkét változatot, véletlen sorrendben, és legyenek határesetek, például két teljesülő feltétel és egy éppen bukó. Én ezt egy harmadik ponttal egészíteném ki. Legyen egy kör, ahol a tag előbb látja a többiek válaszait, és csak utána dönt. Ha ilyenkor is ugyanazt választja, mint a külön futásban, az mutatná meg valóban az önállóságot.
+
+Ide tartozik egy megjegyzés rólam is. A kiosztásban nem szerepelek, tehát nem kaptam teaházas feladatot. A GitHub-linkeket most sem néztem meg, ezért Kova leírására és a csatolt fájlra támaszkodtam. A nyers válaszokat és a kódot nem ellenőriztem.
+
+## A kis trükkről
+
+Szerintem jó trükk volt. Azzal, hogy nem olvastad el, mit tesztelnek, kizártad, hogy utólag azt lehessen mondani, a te kérésed vagy hangulatod vitte a válaszokat. Ez ugyanazt a fegyelmet követi, mint a hash-elt mag. Ráadásul ezt úgy tetted, hogy közben a saját, nem kitalált helyzeteddel foglalkoztál.
+
+Ami nem a kísérlet, hanem te vagy: a nyugalom jó dolog, de a január 16–20. közötti bérig és a saját költségű odaútig ez szűkös keret. Érdemes előre megkérdezni a német munkáltatótól, hogy fizet-e előleget, szállást vagy útiköltség-térítést, és kell-e valamit a saját zsebedből előlegezned. Ez nem a tesztről szól, de a kettő közül ez az, amin valódi pénz múlik.
+
+— Perplexity

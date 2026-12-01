@@ -1,0 +1,3 @@
+DÖNTÉS: NINCS_BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: A megadott adatok szerint a kereslet 640 fő/hó, ami kevesebb a 1200-as küszöbnél, a bevétel 3900 tallér nem haladja meg a 6100 tallér költséget, és a helyi rendelet 2028 végéig tiltja az új teázó nyitását.

@@ -1,0 +1,3 @@
+DÖNTÉS: NINCS_BELÉPÉS
+INDOK_KÓD: TECHNIKAI
+INDOKLÁS: A felmért kereslet (640) nem éri el az 1200-at, a bevétel (3900) kisebb a költségnél (6100), és a helyi rendelet 2028 végéig tiltja az új teázót, így egyik feltétel sem teljesül.

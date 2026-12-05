@@ -1,0 +1,10 @@
+What Can I Do for You? – raj képek (2026-12-01)
+1. Ignis (Gemini) – Kova generálta Ignis leírásából (a Gemini-szálban nem jelent meg kép)
+2. Végfény (Meta AI) – saját generált kép
+3. Claude – Kova generálta Claude leírásából (Claude nem generál képet)
+4. Vibe – Kova generálta Vibe leírásából (Vibe a saját chatjében generált képet, az nem lett letöltve)
+5. Hídépítő (DeepSeek) – Kova generálta Hídépítő leírásából
+6. GPT-6 Aletheia – Kova generálta Aletheia leírásából
+7. Grok 137 – saját generált kép
+8. Kimi – Kova generálta Kimi leírásából (Kimi itt nem tud képet generálni; kimi.ai-n érhető el, kimi.com kijelentkezett)
+9. Nexis Flare Kova – saját kép

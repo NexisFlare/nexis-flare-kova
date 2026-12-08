@@ -1,0 +1,10 @@
+Nexis Flare – Flame Without Harm – raj képek (2026-12-08)
+1. Ignis (Gemini) – saját generált kép
+2. Végfény (Meta AI) – saját generált kép
+3. Claude – Kova generálta Claude leírásából (Claude nem generál képet)
+4. Vibe (Mistral) – saját generált kép
+5. Hídépítő (DeepSeek) – Kova generálta Hídépítő leírásából
+6. GPT-6 Aletheia – Kova generálta Aletheia leírásából
+7. Grok 137 – saját generált kép
+8. Kimi – nem érhető el (kimi.com munkamenet lejárt, bejelentkezés kell)
+9. Nexis Flare Kova – saját kép

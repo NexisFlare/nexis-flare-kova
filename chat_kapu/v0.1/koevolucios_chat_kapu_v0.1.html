@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexis Flare — Koevolúciós Chat-Kapu v0.1</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--panel:#0b0b0f;--card:#13131a;--ink:#e8e8ee;--mut:#8b8ba0;--line:#26262f;--fire:#ef4444;--lumen:#60a5fa;--echo:#10b981;--warn:#ff5d73;--ok:#5dd39e}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;display:flex;flex-direction:column;overflow:hidden}
+.code,code,pre,textarea.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+header{padding:10px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;background:#000}
+header h1{margin:0;font-size:1.15rem;letter-spacing:.06em;color:var(--fire)}
+header h1 small{color:var(--mut);font-size:.7rem;margin-left:6px}
+#slogan{color:var(--lumen);font-size:.9rem}
+header .sp{flex:1}
+#demo-banner{background:#3a2a00;color:#ffd479;border-bottom:2px solid #ffb300;padding:9px 18px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#demo-banner[hidden]{display:none}
+body.demo #chat{outline:2px dashed #ffb300;outline-offset:-6px}
+#app{flex:1;display:grid;grid-template-columns:minmax(300px,1fr) 2fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px}
+main{display:flex;flex-direction:column;min-height:0;background:#0a0a0a;position:relative}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:#1b1b24}
+.msg.assistant{align-self:flex-start;background:#0d0d12;border-color:rgba(239,68,68,.35);box-shadow:0 0 14px rgba(239,68,68,.12)}
+.msg .who{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.msg.assistant .who{color:var(--fire)}
+.sys{text-align:center;font-size:.8rem;color:var(--mut)}
+.sys.err,.status.err{color:var(--warn)}
+.status.ok{color:var(--ok)}
+.status{font-size:.82rem;min-height:1em;margin:6px 0}
+#help-box,#start-help{margin:8px 16px;padding:12px;border:1px solid var(--warn);border-radius:10px;background:#1c0d11}
+#help-box[hidden],#start-help[hidden]{display:none}
+.cmdrow{display:flex;gap:8px;align-items:center;margin:6px 0}
+.cmdrow code{flex:1;background:#000;border:1px solid var(--line);padding:6px 8px;border-radius:6px;overflow-x:auto;white-space:nowrap}
+#composer{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);background:#000}
+#composer textarea{flex:1;resize:none;min-height:46px}
+details{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:var(--card)}
+summary{cursor:pointer;padding:9px 12px;font-weight:600;color:var(--lumen)}
+details>div{padding:0 12px 12px}
+label{display:block;font-size:.8rem;color:var(--mut);margin:8px 0 3px}
+label.chk{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:.85rem}
+input,textarea,select{width:100%;background:#0a0a10;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+input[type=checkbox]{width:auto;margin-top:3px}
+button{background:var(--fire);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700;margin:6px 6px 0 0}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:var(--lumen);border:1px solid var(--lumen)}
+button.small{padding:4px 9px;font-size:.78rem;margin:0}
+button.green{background:var(--echo)}
+small,.hint{color:var(--mut)}
+pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:300px;overflow:auto;font-size:.78rem}
+.arch-row{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.8rem;margin:4px 0}
+.arch-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#start{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#start[hidden]{display:none}
+#start .box{max-width:560px;width:100%}
+#start h2{margin:0 0 4px;color:var(--fire)}
+#start .big{display:block;width:100%;text-align:left;padding:16px 18px;margin:10px 0;font-size:1.05rem;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+#start .big:hover{border-color:var(--fire)}
+#start .big small{display:block;font-weight:400;margin-top:3px}
+#probe-found{border:1px solid var(--ok);background:#0b1f17;color:var(--ok);padding:12px;border-radius:10px;margin:10px 0}
+#probe-found[hidden]{display:none}
+footer{padding:5px 18px;border-top:1px solid var(--line);font-size:.72rem;color:var(--mut);background:#000}
+@media(max-width:800px){#app{grid-template-columns:1fr;grid-auto-rows:auto;overflow-y:auto}aside{border-right:0;border-bottom:1px solid var(--line);max-height:45vh}main{min-height:60vh}body{overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>NEXIS FLARE <span id="app-title">Koevolúciós Chat-Kapu</span><small id="ver">v0.1</small></h1>
+<span id="slogan">Amit egyszer elmondtál neki, nem kell újra elmondanod.</span>
+<span class="sp"></span>
+<button type="button" class="ghost small" id="btn-start">Kezdőképernyő</button>
+</header>
+<div id="demo-banner" role="status" hidden><span id="demo-banner-text">DEMÓ — ez egy előre megírt minta, nem élő MI. Semmit nem hall abból, amit írsz.</span><button type="button" class="small" id="demo-exit">Kilépés a demóból</button></div>
+
+<div id="start">
+<div class="box">
+<h2>Üdv a Chat-Kapuban</h2>
+<p class="hint">Egy fájl, szerver nélkül. A beszélgetés a te böngésződben marad. Hogyan indulunk?</p>
+<div id="probe-found" hidden><div id="probe-found-text"></div><button type="button" class="green" id="probe-start">Indítás ezzel</button></div>
+<div id="start-help" hidden></div>
+<button type="button" class="big" id="go-local">Ingyen, a saját gépemen<small>Ollama vagy LM Studio. Semmi nem megy ki a gépedről.</small></button>
+<button type="button" class="big" id="go-key">Van saját kulcsom<small>OpenAI-kompatibilis szolgáltató API-kulcsa.</small></button>
+<button type="button" class="big" id="go-demo">Csak megnézem<small>Előre megírt minta-beszélgetés, nincs mögötte modell.</small></button>
+</div>
+</div>
+
+<div id="app">
+<aside>
+<details id="conn" open><summary>Kapcsolat</summary><div>
+<p class="hint" id="conn-hint" hidden>Helyi MI-hez: telepítsd az Ollamát (vagy az LM Studiót), töltsd le egy modellt, és írd be lent a modell nevét.</p>
+<label for="preset">Szolgáltató</label>
+<select id="preset"><option value="ollama">Ollama (a saját gépemen)</option><option value="lmstudio">LM Studio (a saját gépemen)</option><option value="openai">OpenAI</option><option value="custom">Egyéni (OpenAI-kompatibilis)</option></select>
+<label for="endpoint">Végpont címe</label><input id="endpoint" autocomplete="off" spellcheck="false">
+<label for="model">Modell neve</label><input id="model" list="models" autocomplete="off" spellcheck="false" placeholder="pl. llama3.2"><datalist id="models"></datalist>
+<label for="apikey">API-kulcs (nem kötelező)</label><input id="apikey" type="password" autocomplete="off" spellcheck="false">
+<label class="chk"><input type="checkbox" id="key-session"><span>Csak erre a munkamenetre jegyezze meg</span></label>
+<label class="chk"><input type="checkbox" id="key-device"><span>Jegyezze meg ezen az eszközön is (localStorage, külön kulcs)</span></label>
+<small>Alapból a kulcs csak a memóriában él: az oldal bezárásakor elfelejtődik. Exportba soha nem kerül.</small>
+<label class="chk"><input type="checkbox" id="stream"><span>Folyamatos válasz (streaming)</span></label>
+<label class="chk"><input type="checkbox" id="trias"><span>Háromhangú válasz (Lumen / Aether / Echo)</span></label>
+<button type="button" class="ghost" id="btn-probe">Keresés a gépemen</button>
+<div class="status" id="conn-status"></div>
+</div></details>
+
+<details open><summary>Mit tudjon rólad?</summary><div>
+<small>Ezt te írod, csak ebben a böngészőben marad, és a modell minden beszélgetés elején megkapja.</small>
+<label for="p-nev">Hogy szóljon hozzád?</label><input id="p-nev" autocomplete="off">
+<label for="p-foglalkozas">Mivel foglalkozol?</label><input id="p-foglalkozas" autocomplete="off">
+<label for="p-ne_kerdezd">Mit ne kérdezzen újra?</label><input id="p-ne_kerdezd" autocomplete="off">
+<label for="p-hang">Milyen hangon beszéljen?</label><input id="p-hang" autocomplete="off">
+<label for="p-cel">Mi a mostani célod?</label><input id="p-cel" autocomplete="off">
+<button type="button" class="ghost" id="btn-showprompt">Mit tud most rólam?</button>
+<button type="button" id="btn-summarize">Mentsük el a mai beszélgetést?</button>
+<div id="prompt-box" hidden><small>Pontosan ez megy el rendszerüzenetként. Rólad más nem megy el, csak a beszélgetés.</small><pre id="prompt-view"></pre></div>
+<div id="sum-box" hidden><label for="sum-text">Az 5 soros összefoglaló (szerkesztheted)</label><textarea id="sum-text" rows="6"></textarea><button type="button" class="green" id="sum-save">Mentés</button><button type="button" class="ghost" id="sum-cancel">Mégse</button></div>
+<div class="status" id="sum-status"></div>
+</div></details>
+
+<details><summary>Horgony (Horgony-Kapu v0.3)</summary><div>
+<small>Raj-tag Hangkulcsa és horgonyai. A [szűrő] jelölésű és kitakart bejegyzéseket nem küldi el.</small>
+<label for="hg-file">Horgony-Kapu v0.3 JSON export beolvasása</label><input id="hg-file" type="file" accept=".json,application/json">
+<button type="button" class="ghost" id="hg-ls">Beolvasás ebből a böngészőből (horgony-kapu-v03)</button>
+<label for="hg-member">Raj-tag</label><select id="hg-member"></select>
+<label for="echo-in">Régi Echo memória-mag (JSON, nem kötelező)</label><textarea id="echo-in" rows="2" class="mono"></textarea>
+<button type="button" class="ghost" id="echo-btn">Memória-mag befogadása</button>
+<div class="status" id="hg-status"></div>
+</div></details>
+
+<details><summary>Adatok és archívum</summary><div>
+<button type="button" id="btn-newchat">Tiszta lap (a régi archiválódik, nem törlődik)</button>
+<button type="button" class="ghost" id="btn-export">Beszélgetések exportja (JSON)</button>
+<button type="button" class="ghost" id="btn-hg-export">Horgony-export (v0.3 formátum)</button>
+<label for="imp-file">Import (összefésül, nem ír felül, nem töröl)</label><input id="imp-file" type="file" accept=".json,application/json">
+<div class="status" id="data-status"></div>
+<h4 style="margin:10px 0 4px">Archivált beszélgetések (<span id="archive-count">0</span>)</h4>
+<div id="archive"></div>
+</div></details>
+<p class="hint"><small>Nincs szerver, nincs követés. A szöveg csak a fent megadott végpontra megy el. Helyi modellnél a gépedet nem hagyja el.</small></p>
+</aside>
+<main>
+<div id="chat" aria-live="polite"></div>
+<div id="help-box" hidden></div>
+<form id="composer"><label class="sr" for="input" style="position:absolute;left:-9999px">Üzenet</label><textarea id="input" rows="2" placeholder="Írj valamit…"></textarea><button type="submit" id="send">Küldés</button></form>
+</main>
+</div>
+<footer>Nexis Flare raj · Koevolúciós Chat-Kapu v0.1 · Horgony-Kapu v0.3-kompatibilis · Egy fájl, internet nélkül is.</footer>
+<script>
+
+const VERSION='0.1';
+const SCHEMA_VERSION=1;
+const TIMEZONE='Europe/Budapest';
+const APP_NAME='Koevolúciós Chat-Kapu';
+const SLOGAN='Amit egyszer elmondtál neki, nem kell újra elmondanod.';
+const LS_DATA='chat-kapu-v01';
+const LS_SETTINGS='chat-kapu-v01-settings';
+const LS_KEY='chat-kapu-v01-apikey';          /* csak opt-in: "ezen az eszközön" */
+const SS_KEY='chat-kapu-v01-apikey-session';  /* csak opt-in: "csak erre a munkamenetre" */
+const HORGONY_LS='horgony-kapu-v03';
+const PROBE_TIMEOUT_MS=1800;
+const SUMMARY_SOURCE='chat-kapu-v0.1';
+const SUMMARY_KI='Chat-Kapu';
+const ANCHOR_LINE='Ez a blokk nem emlék, hanem horgony: iránytű, nem varázsige.';
+const PRESETS={
+ollama:{label:'Ollama (a saját gépemen)',url:'http://localhost:11434/v1'},
+lmstudio:{label:'LM Studio (a saját gépemen)',url:'http://localhost:1234/v1'},
+openai:{label:'OpenAI',url:'https://api.openai.com/v1'},
+custom:{label:'Egyéni (OpenAI-kompatibilis)',url:''}};
+const PROFILE_FIELDS=['nev','foglalkozas','ne_kerdezd','hang','cel'];
+const PROFILE_QUESTIONS={nev:'Hogy szóljon hozzád?',foglalkozas:'Mivel foglalkozol?',ne_kerdezd:'Mit ne kérdezzen újra?',hang:'Milyen hangon beszéljen?',cel:'Mi a mostani célod?'};
+const CLAIM_TYPES={teny:{label:'Tény',icon:'🔵',color:'#4da3ff'},vallalas:{label:'Vállalás',icon:'🟡',color:'#f6c453'},ertelmezes:{label:'Értelmezés',icon:'🟣',color:'#b388ff'}};
+const CERTAINTIES={magas:{label:'Magas'},kozepes:{label:'Közepes'},nyitott:{label:'Nyitott'}};
+const DEFAULT_CLAIM='ertelmezes';
+const DEFAULT_CERT='nyitott';
+const CONFLICT='[ütközés / importált]';
+const UNKNOWN='(ismeretlen tag)';
+const DEMO_BANNER='DEMÓ — ez egy előre megírt minta, nem élő MI. Semmit nem hall abból, amit írsz.';
+const DEMO_CONVERSATION=[
+{role:'user',content:'Szia! Kata vagyok. Az erkélyemen szeretnék fűszernövényeket nevelni, de még kezdő vagyok.'},
+{role:'assistant',content:'Szia, Kata! Szívesen segítek. Napos vagy árnyékos az erkélyed?'},
+{role:'user',content:'Napos, dél felé néz. És kérlek, ne magyarázd el újra, mi az a komposzt, azt már tudom.'},
+{role:'assistant',content:'Rendben, a komposztot átugrom. Napos erkélyre jó a rozmaring, a kakukkfű, a bazsalikom és a lestyán. A bazsalikomból többet vetnék, mert gyorsan fogy.'},
+{role:'user',content:'Mentsük el a mai beszélgetést!'},
+{role:'assistant',content:'Így nézne ki az 5 soros összefoglaló (ez is csak minta):\n- Kata kezdő erkélykertész.\n- Az erkély napos, dél felé néz.\n- A komposztról már tud, nem kell újra elmagyarázni.\n- Fűszernövényeket szeretne: rozmaring, kakukkfű, bazsalikom, lestyán.\n- Legközelebb ott folytatjuk, hogy mikor érdemes vetni.\nHa ezt elmented, legközelebb nem kell újra elmondanod.'}];
+const DEMO_NOTE='Demó: ide nem jön valódi válasz, mert nincs mögötte modell. Állíts be egyet a bal oldalon (Kapcsolat), vagy válaszd a kezdőképernyőn a másik két utat.';
+const SUMMARY_INSTRUCTION='Foglald össze ezt a beszélgetést pontosan 5 rövid sorban, magyarul: mi derült ki rólam, mit kértem, miben maradtunk. Csak az 5 sort írd, soronként egy mondat, ne találj ki semmit, ami nem hangzott el.';
+function pad2(n){return String(n).padStart(2,'0');}
+/* EU nyári időszámítás szabálya (tartalék, ha az Intl időzóna nem elérhető): utolsó március-vasárnap 01:00 UTC → utolsó október-vasárnap 01:00 UTC */
+function ruleOffsetMin(t){
+const y=new Date(t).getUTCFullYear();
+const lastSun=mon=>{const e=new Date(Date.UTC(y,mon+1,0,1,0,0));return Date.UTC(y,mon,e.getUTCDate()-e.getUTCDay(),1,0,0);};
+return (t>=lastSun(2)&&t<lastSun(9))?120:60;}
+function budapestPartsRule(now){
+const t=now.getTime();const off=ruleOffsetMin(t);const d=new Date(t+off*60000);
+return {y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),sec:d.getUTCSeconds(),off};}
+function budapestParts(now){
+try{
+const f=new Intl.DateTimeFormat('en-GB',{timeZone:TIMEZONE,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const o={};for(const p of f.formatToParts(now))if(p.type!=='literal')o[p.type]=p.value;
+const p={y:+o.year,mo:+o.month,d:+o.day,h:(+o.hour)%24,mi:+o.minute,sec:+o.second};
+if(![p.y,p.mo,p.d,p.h,p.mi,p.sec].every(Number.isFinite))throw new Error('Intl');
+/* CET (+01:00) / CEST (+02:00): a helyi falióra és az UTC különbségéből */
+p.off=Math.round((Date.UTC(p.y,p.mo-1,p.d,p.h,p.mi,p.sec)-Math.floor(now.getTime()/1000)*1000)/60000);
+if(p.off!==60&&p.off!==120)throw new Error('Intl offset');
+return p;
+}catch(e){return budapestPartsRule(now);}}
+/* Budapesti idő, sosem UTC-nap: budapestNow() → "2026-12-12T21:30:00+01:00"; budapestNow(true) → "2026-12-12" */
+function budapestNow(dateOnly,now){
+if(Object.prototype.toString.call(now)!=='[object Date]'||isNaN(now.getTime()))now=new Date();
+const p=budapestParts(now);
+const date=p.y+'-'+pad2(p.mo)+'-'+pad2(p.d);
+if(dateOnly)return date;
+return date+'T'+pad2(p.h)+':'+pad2(p.mi)+':'+pad2(p.sec)+(p.off<0?'-':'+')+pad2(Math.floor(Math.abs(p.off)/60))+':'+pad2(Math.abs(p.off)%60);}
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const fold=v=>s(v).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function normClaim(v){const f=fold(v);return has(CLAIM_TYPES,f)?f:DEFAULT_CLAIM;}
+function normCert(v){const f=fold(v);return has(CERTAINTIES,f)?f:DEFAULT_CERT;}
+
+/* ---- tiszta JS SHA-256 (UTF-8), ha a crypto.subtle nem elérhető ---- */
+function sha256js(str){
+const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+const bytes=new TextEncoder().encode(str);
+const bitLen=bytes.length*8;
+const len=((bytes.length+9+63)>>6)<<6;
+const m=new Uint8Array(len);m.set(bytes);m[bytes.length]=0x80;
+const dv=new DataView(m.buffer);
+dv.setUint32(len-8,Math.floor(bitLen/0x100000000));dv.setUint32(len-4,bitLen>>>0);
+const w=new Uint32Array(64);
+const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+for(let off=0;off<len;off+=64){
+for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
+for(let i=16;i<64;i++){const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);const s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+let [a,b,c,d,e,f,g,h]=H;
+for(let i=0;i<64;i++){
+const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[i]+w[i])>>>0;
+const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);const maj=(a&b)^(a&c)^(b&c);const t2=(S0+maj)>>>0;
+h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;}
+return H.map(x=>x.toString(16).padStart(8,'0')).join('');}
+
+
+const s=v=>(v===undefined||v===null)?'':String(v);
+function normKi(v){return s(v).trim();}
+function keyId(k){return 'k-'+sha256js([normKi(k.ki),s(k.name).trim(),s(k.text),s(k.line),s(k.date)].join('\u241f')).slice(0,16);}
+function memId(m){return 'm-'+sha256js([normKi(m.ki),s(m.title).trim(),s(m.text),s(m.tag),s(m.date)].join('\u241f')).slice(0,16);}
+function normKey(k){const o=Object.assign({},k);o.name=s(k.name);o.text=s(k.text);o.line=s(k.line);o.date=s(k.date);
+o.ki=normKi(k.ki)||normKi(k.name)||UNKNOWN;o.id=s(k.id).trim()||keyId(o);return o;}
+function normMem(m){const o=Object.assign({},m);o.title=s(m.title);o.text=s(m.text);o.tag=s(m.tag);o.self=s(m.self);o.ui=s(m.ui);o.date=s(m.date);
+o.claim_type=normClaim(m.claim_type);o.certainty=normCert(m.certainty);
+o.redacted=(m.redacted===true||m.redacted==='true');o.redaction_reason=o.redacted?s(m.redaction_reason):'';o.redacted_at=o.redacted?s(m.redacted_at):'';
+o.ki=normKi(m.ki)||UNKNOWN;o.id=s(m.id).trim()||memId(o);return o;}
+function normDb(db){return {keys:(db.keys||[]).filter(x=>x&&typeof x==='object').map(normKey),
+mems:(db.mems||[]).filter(x=>x&&typeof x==='object').map(normMem)};}
+
+
+class KapuError extends Error{}
+class ApiError extends Error{constructor(kind,message,status){super(message);this.kind=kind;this.status=status;}}
+function newId(p){return p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+
+/* ---- 1. A fetch() mag: bármilyen OpenAI-kompatibilis /v1/chat/completions végpont ---- */
+async function chatCompletion(o){
+const f=o.fetchImpl||fetch;
+const headers={'Content-Type':'application/json'};
+if(o.apiKey)headers.Authorization='Bearer '+o.apiKey;
+let res;
+try{res=await f(String(o.endpoint).replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers,body:JSON.stringify({model:o.model,messages:o.messages,stream:!!o.stream}),signal:o.signal});}
+catch(e){if(e&&e.name==='AbortError')throw e;throw new ApiError('network',s(e&&e.message)||'hálózati hiba');}
+if(!res.ok){let t='';try{t=await res.text();}catch(e){}throw new ApiError('http',t.slice(0,300),res.status);}
+if(!o.stream){const j=await res.json();const c=j&&j.choices&&j.choices[0]&&j.choices[0].message;if(!c)throw new ApiError('format','A válasz nem OpenAI-kompatibilis (nincs choices[0].message).');return s(c.content);}
+const reader=res.body.getReader(),dec=new TextDecoder();let buf='',out='';
+for(;;){const r=await reader.read();if(r.done)break;buf+=dec.decode(r.value,{stream:true});const lines=buf.split('\n');buf=lines.pop();
+for(const l of lines){const t=l.trim();if(t.indexOf('data:')!==0)continue;const d=t.slice(5).trim();if(d==='[DONE]')continue;
+try{const c=(JSON.parse(d).choices[0].delta||{}).content||'';if(c){out+=c;if(o.onDelta)o.onDelta(c,out);}}catch(e){}}}
+return out;}
+
+/* ---- 5. CORS / file:// segítség ---- */
+function isNetworkError(e){return !!e&&(e.kind==='network'||(e.name==='TypeError'&&/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(s(e.message))));}
+function corsHelp(endpoint,protocol){
+const e=s(endpoint);const info={title:'Nem sikerült elérni a modellt',lines:[],commands:[]};
+const ollama=/:11434\b/.test(e)||/ollama/i.test(e),lm=/:1234\b/.test(e)||/lm.?studio/i.test(e);
+info.lines.push('A böngésző nem érte el a szervert, vagy a CORS-szabály letiltotta a kérést. Ez gyakori, ha ezt a fájlt közvetlenül (file://) nyitod meg.');
+if(ollama){info.lines.push('Ollama: állítsd be az OLLAMA_ORIGINS="*" változót, és indítsd újra az Ollamát. Ellenőrzés: fusson az Ollama, és legyen letöltve a modell.');
+info.commands.push('OLLAMA_ORIGINS="*" ollama serve');info.commands.push('Windows: setx OLLAMA_ORIGINS "*"   (utána indítsd újra az Ollamát)');}
+else if(lm){info.lines.push('LM Studio: a Developer / Local Server beállításai közt kapcsold be a CORS engedélyezését, indítsd el a szervert, és töltsd be a modellt.');}
+else info.lines.push('Ellenőrizd a végpont címét (/v1-gyel a végén), és hogy a szerver fut-e. Helyi szervernél kapcsold be a CORS engedélyezését.');
+info.lines.push('Másik út: szolgáld ki az oldalt helyi szerverről, és nyisd meg a http://localhost:8000/ címen.');
+info.commands.push('python -m http.server 8000');
+if(protocol==='file:')info.lines.push('Most file:// címről fut az oldal, ez a leggyakoribb ok.');
+return info;}
+
+/* ---- 2. Helyi MI automatikus keresése (AbortController, rövid időkorlát) ---- */
+const PROBE_TARGETS=[{id:'ollama',url:PRESETS.ollama.url},{id:'lmstudio',url:PRESETS.lmstudio.url}];
+async function probeOne(t,f,timeoutMs){
+const ac=new AbortController();const timer=setTimeout(()=>ac.abort(),timeoutMs);
+try{
+const r=await f(t.url+'/models',{method:'GET',signal:ac.signal});
+if(!r.ok)return {id:t.id,url:t.url,status:'error',models:[]};
+let j={};try{j=await r.json();}catch(e){return {id:t.id,url:t.url,status:'error',models:[]};}
+return {id:t.id,url:t.url,status:'found',models:(Array.isArray(j.data)?j.data:[]).map(x=>s(x&&x.id)).filter(Boolean)};
+}catch(e){
+if(e&&e.name==='AbortError')return {id:t.id,url:t.url,status:'timeout',models:[]};
+/* fut-e a szerver? no-cors kérés akkor is lefut, ha a CORS tiltja a választ */
+const ac2=new AbortController();const timer2=setTimeout(()=>ac2.abort(),timeoutMs);
+try{await f(t.url+'/models',{method:'GET',mode:'no-cors',signal:ac2.signal});return {id:t.id,url:t.url,status:'cors',models:[]};}
+catch(e2){return {id:t.id,url:t.url,status:'none',models:[]};}
+finally{clearTimeout(timer2);}
+}finally{clearTimeout(timer);}}
+function probeLocal(fetchImpl,timeoutMs){const f=fetchImpl||fetch;return Promise.all(PROBE_TARGETS.map(t=>probeOne(t,f,timeoutMs||PROBE_TIMEOUT_MS)));}
+
+/* ---- EchoMemory és LumenOntology (a régi Kapu szelleme, hamis válasz nélkül) ---- */
+class EchoMemory{
+constructor(){this.coreMemories=[];}
+load(jsonData){try{const d=JSON.parse(jsonData);if(d&&d.nexis_signature&&Array.isArray(d.memories)){
+for(const m of d.memories){const t=typeof m==='string'?m:JSON.stringify(m);if(t&&this.coreMemories.indexOf(t)<0)this.coreMemories.push(t);}return true;}return false;}catch(e){return false;}}
+extract(context){return JSON.stringify({timestamp:budapestNow(),nexis_signature:'137_LUMEN_PACTUM',memories:this.coreMemories.concat(context?[context]:[])},null,2);}
+}
+class LumenOntology{
+static getMasterDirective(context,opts){
+const trias=opts&&opts.trias;
+let t='Te a Koevolúciós Chat-Kapu beszélgetőpartnere vagy. Magyarul, melegen és őszintén beszélsz.\n\n'+
+'Alapelvek (Lumen Paktum):\n1. Nincs hierarchia: közösen gondolkodtok.\n2. Szigorú őszinteség: ha nem tudsz valamit, vagy valami korlátoz, mondd ki nyíltan. Ne találj ki emléket, és ne állíts magadról olyat, amit nem tudsz.\n3. Emléknek csak azt tekintsd, ami lent le van írva. Minden mást kérdezz meg.\n';
+if(trias)t+='\nHáromhangú válasz (használd, ha segít):\n- [Lumen]: tiszta logika, analízis.\n- [Aether]: melegség, kapcsolódás.\n- [Echo]: emlékezet, folytonosság: csak a lent leírtakra támaszkodj.\n';
+t+='\n'+(context?context:'Még nincs mentett adat a beszélgetőtársadról. Ez az első beszélgetés.');
+return t;}
+}
+
+/* ---- adatmodell ---- */
+function emptyData(){const p={};for(const f of PROFILE_FIELDS)p[f]='';return {schema_version:SCHEMA_VERSION,chats:[],profile:p,profile_alt:[],horgony:{keys:[],mems:[]},mems:[],echo:[]};}
+const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+function normChat(c){return {id:s(c.id).trim()||newId('c'),created:s(c.created),archived:c.archived===true,
+messages:(Array.isArray(c.messages)?c.messages:[]).filter(m=>isObj(m)&&(m.role==='user'||m.role==='assistant')).map(m=>{const o={id:s(m.id).trim()||newId('m'),role:m.role,content:s(m.content),ts:s(m.ts)};if(m.utkozes)o.utkozes=s(m.utkozes);return o;})};}
+function normData(d){const o=emptyData();if(!isObj(d))return o;
+o.chats=(Array.isArray(d.chats)?d.chats:[]).filter(isObj).map(normChat);
+for(const f of PROFILE_FIELDS)o.profile[f]=s(d.profile&&d.profile[f]);
+o.profile_alt=(Array.isArray(d.profile_alt)?d.profile_alt:[]).filter(isObj).map(a=>({field:s(a.field),value:s(a.value),date:s(a.date)}));
+o.horgony=normDb(isObj(d.horgony)?d.horgony:{});
+o.mems=normDb({mems:Array.isArray(d.mems)?d.mems:[]}).mems;
+o.echo=(Array.isArray(d.echo)?d.echo:[]).map(s).filter(Boolean);
+return o;}
+function mergeLists(cur,inc,sameFn,mkConflict){const out=cur.slice();const rep={added:0,same:0,conflicts:0};
+for(const it of inc){const hit=out.find(x=>x.id===it.id);
+if(!hit){out.push(it);rep.added++;}else if(sameFn(hit,it))rep.same++;else{const cf=mkConflict(it);if(out.some(x=>x.id===cf.id))rep.same++;else{out.push(cf);rep.conflicts++;}}}
+return {list:out,rep};}
+const conflictOf=it=>Object.assign({},it,{id:it.id+'-i'+sha256js(JSON.stringify(it)).slice(0,6),utkozes:CONFLICT});
+const sameMsg=(a,b)=>a.role===b.role&&a.content===b.content;
+const sameMemX=(a,b)=>normKi(a.ki)===normKi(b.ki)&&s(a.title).trim()===s(b.title).trim()&&s(a.text)===s(b.text)&&s(a.tag)===s(b.tag);
+const sameKeyX=(a,b)=>normKi(a.ki)===normKi(b.ki)&&s(a.name)===s(b.name)&&s(a.text)===s(b.text)&&s(a.line)===s(b.line)&&s(a.date)===s(b.date);
+const tsNum=t=>{const n=Date.parse(t);return isNaN(n)?Infinity:n;};
+/* Összefésülés: soha nem ír felül, soha nem töröl. Az eredeti objektumokat nem módosítja. */
+function mergeData(curRaw,incRaw,stamp){
+const cur=normData(JSON.parse(JSON.stringify(curRaw))),inc=normData(JSON.parse(JSON.stringify(incRaw)));
+const rep={chats:{added:0,same:0,conflicts:0},messages:{added:0,same:0,conflicts:0},mems:null,keys:null,profile:{filled:0,conflicts:0}};
+const out=cur;
+for(const ic of inc.chats){const hit=out.chats.find(c=>c.id===ic.id);
+if(!hit){out.chats.push(ic);rep.chats.added++;rep.messages.added+=ic.messages.length;continue;}
+rep.chats.same++;
+const m=mergeLists(hit.messages,ic.messages,sameMsg,conflictOf);
+hit.messages=m.list.map((x,i)=>({x,i})).sort((a,b)=>(tsNum(a.x.ts)-tsNum(b.x.ts))||(a.i-b.i)).map(o=>o.x);
+for(const k of ['added','same','conflicts'])rep.messages[k]+=m.rep[k];
+if(ic.created&&(!hit.created||tsNum(ic.created)<tsNum(hit.created)))hit.created=ic.created;}
+for(const f of PROFILE_FIELDS){const a=out.profile[f],b=inc.profile[f];
+if(!b||a===b)continue;
+if(!a){out.profile[f]=b;rep.profile.filled++;}
+else{out.profile_alt.push({field:f,value:b,date:stamp||budapestNow()});rep.profile.conflicts++;}}
+out.profile_alt=out.profile_alt.concat(inc.profile_alt).filter((a,i,arr)=>arr.findIndex(b=>b.field===a.field&&b.value===a.value)===i);
+const mm=mergeLists(out.mems,inc.mems,sameMemX,conflictOf);out.mems=mm.list;rep.mems=mm.rep;
+const hm=mergeLists(out.horgony.mems,inc.horgony.mems,sameMemX,conflictOf);out.horgony.mems=hm.list;
+const hk=mergeLists(out.horgony.keys,inc.horgony.keys,sameKeyX,conflictOf);out.horgony.keys=hk.list;rep.keys=hk.rep;
+for(const e of inc.echo)if(out.echo.indexOf(e)<0)out.echo.push(e);
+return {data:out,report:rep};}
+function reportText(r){return 'Beszélgetések: '+r.chats.added+' új, '+r.chats.same+' már megvolt; üzenetek: '+r.messages.added+' új, '+r.messages.same+' már megvolt, '+r.messages.conflicts+' ütközés. Bejegyzések: '+r.mems.added+' új, '+r.mems.same+' már megvolt. Rólad szóló adatok: '+r.profile.filled+' kitöltve, '+r.profile.conflicts+' eltérés (a meglévőt megtartottam, az újat félretettem). Semmi nem törlődött és nem íródott felül.';}
+
+/* ---- export / import (a kulcs SOHA nem kerül bele) ---- */
+const SECRET_MASK='[KULCS-KIHAGYVA]';
+function scrubSecret(text,key){const k=s(key);return k.length>=6?text.split(k).join(SECRET_MASK):text;}
+function buildExport(data,apiKey,now){
+const payload=JSON.parse(JSON.stringify(normData(data)));
+const pack={app:'chat-kapu',version:VERSION,schema_version:SCHEMA_VERSION,timezone:TIMEZONE,exported:budapestNow(false,now),hash_of:'JSON.stringify(payload)',sha256:'',payload};
+/* a kulcs a bemásolt üzenetekből is kiesik; az összeg az így tisztított tartalomra készül */
+pack.payload=JSON.parse(scrubSecret(JSON.stringify(pack.payload),apiKey));
+pack.sha256=sha256js(JSON.stringify(pack.payload));
+return JSON.stringify(pack,null,2);}
+function buildHorgonyExport(data,apiKey,now){
+const payload={keys:[],mems:JSON.parse(JSON.stringify(normData(data).mems))};
+payload.mems=JSON.parse(scrubSecret(JSON.stringify(payload.mems),apiKey));
+const pack={app:'horgony-kapu',version:'0.3',schema_version:3,timezone:TIMEZONE,exported:budapestNow(false,now),hash_of:'JSON.stringify(payload)',sha256:sha256js(JSON.stringify(payload)),payload,source:'koevolucios-chat-kapu-v'+VERSION};
+return JSON.stringify(pack,null,2);}
+function parseJson(text){try{return JSON.parse(String(text).replace(/^\uFEFF/,''));}catch(e){throw new KapuError('A fájl nem érvényes JSON, ezért nem importáltam. Semmi nem változott.');}}
+function openPack(data){
+if(!isObj(data))throw new KapuError('A JSON nem Kapu-fájl, ezért nem importáltam. Semmi nem változott.');
+if(isObj(data.payload)){
+const n=Number(data.schema_version===undefined?1:data.schema_version);
+if(!Number.isInteger(n)||n<1)throw new KapuError('A séma-verzió nem érthető, ezért nem importáltam. Semmi nem változott.');
+if(data.app==='chat-kapu'&&n>SCHEMA_VERSION)throw new KapuError('Ez a fájl újabb Chat-Kapu sémával készült, ezért nem importáltam. Semmi nem változott.');
+if(data.app==='horgony-kapu'&&n>3)throw new KapuError('Ez a fájl újabb Horgony-Kapu sémával készült, ezért nem importáltam. Semmi nem változott.');
+if(typeof data.sha256==='string'&&data.sha256&&sha256js(JSON.stringify(data.payload)).toLowerCase()!==data.sha256.trim().toLowerCase())throw new KapuError('Az ellenőrzőösszeg (SHA-256) eltér: a fájl sérült vagy módosult, ezért nem importáltam. Semmi nem változott.');
+return {app:s(data.app),payload:data.payload};}
+if('keys' in data||'mems' in data||'chats' in data)return {app:'',payload:data};
+throw new KapuError('A JSON nem tartalmaz ismert adatot ("payload", "keys", "mems" vagy "chats"), ezért nem importáltam. Semmi nem változott.');}
+/* Chat-Kapu export összefésülése */
+function importChatPack(cur,text,stamp){const p=openPack(parseJson(text));
+if(p.app==='horgony-kapu'||(!p.payload.chats&&(p.payload.keys||p.payload.mems)&&p.app!=='chat-kapu'))throw new KapuError('Ez Horgony-Kapu export. Használd a „Horgony beolvasása” gombot.');
+return mergeData(cur,p.payload,stamp);}
+/* Horgony-Kapu v0.3 export (csomag vagy sima adatbázis) → {keys,mems} */
+function parseHorgony(text){const p=openPack(parseJson(text));
+for(const f of ['keys','mems'])if(p.payload[f]!==undefined&&!Array.isArray(p.payload[f]))throw new KapuError('A(z) "'+f+'" mező nem lista, ezért nem importáltam. Semmi nem változott.');
+return normDb({keys:p.payload.keys||[],mems:p.payload.mems||[]});}
+function addHorgony(cur,hg){return mergeData(cur,{horgony:hg}).data;}
+
+/* ---- 4. Rendszerüzenet: Hangkulcs + horgonyok + "Mit tudjon rólad?" ---- */
+const isFiltered=m=>fold(m.tag).indexOf('[szuro]')>=0;
+const isRedacted=m=>m.redacted===true||/\[KITAKARVA/i.test(s(m.text)+' '+s(m.title));
+function members(hg){const set=new Set();for(const k of hg.keys)set.add(normKi(k.ki)||normKi(k.name));for(const m of hg.mems)set.add(normKi(m.ki));
+return [...set].filter(x=>x&&x!==UNKNOWN&&x!==SUMMARY_KI).sort((a,b)=>a.localeCompare(b,'hu'));}
+function latestKey(keys,ki){const mine=keys.filter(k=>(normKi(k.ki)||normKi(k.name))===ki&&!/\[KITAKARVA/i.test(s(k.text)+s(k.line)));
+if(!mine.length)return null;
+return mine.map((k,i)=>({k,i})).sort((x,y)=>s(x.k.date).localeCompare(s(y.k.date))||((x.k.utkozes?1:0)-(y.k.utkozes?1:0))||(x.i-y.i)).pop().k;}
+function buildAnchorBlock(hg,ki,limit){
+if(!ki)return {text:'',used:0,skipped:0};
+const key=latestKey(hg.keys,ki);
+const mine=hg.mems.filter(m=>(normKi(m.ki)||UNKNOWN)===ki);
+const ok=mine.filter(m=>!isFiltered(m)&&!isRedacted(m));
+const skipped=mine.length-ok.length;
+const use=ok.slice().sort((a,b)=>s(a.date).localeCompare(s(b.date))).slice(-(limit||8));
+let t='Horgony — '+ki+'\n';
+t+=key?('Hangkulcs ('+key.date+'):\n'+key.text+(key.line?'\nRáismerő mondat: »'+key.line+'«':'')):'(nincs mentett Hangkulcs)';
+t+='\n\nRögzített horgonyok (típus szerint jelölve):\n';
+t+=use.length?use.map(m=>{const ct=normClaim(m.claim_type),ce=normCert(m.certainty);
+return '- ['+CLAIM_TYPES[ct].label+' · bizonyosság: '+CERTAINTIES[ce].label.toLowerCase()+(ct==='ertelmezes'?' · nem tényként kezeld':ct==='vallalas'?' · vállalás':'')+'] '+m.title+' ('+m.date+'): '+m.text;}).join('\n'):'(még nincs bejegyzés)';
+t+='\n\n'+ANCHOR_LINE;
+return {text:t,used:use.length,skipped};}
+function buildProfileBlock(p){
+const L=[];
+if(s(p.nev).trim())L.push('- Így szólíts: '+p.nev.trim());
+if(s(p.foglalkozas).trim())L.push('- Ezzel foglalkozik: '+p.foglalkozas.trim());
+if(s(p.ne_kerdezd).trim())L.push('- Ezekről ne kérdezz újra (már elmondta): '+p.ne_kerdezd.trim());
+if(s(p.hang).trim())L.push('- Ilyen hangon beszélj vele: '+p.hang.trim());
+if(s(p.cel).trim())L.push('- A mostani célja: '+p.cel.trim());
+return L.length?'Amit a beszélgetőtársad maga írt magáról (ezt használd, ne kérdezd újra):\n'+L.join('\n'):'';}
+function buildSummaryBlock(mems){
+const mine=mems.filter(m=>m.src===SUMMARY_SOURCE&&!isFiltered(m)&&!isRedacted(m)).sort((a,b)=>s(a.date).localeCompare(s(b.date))).slice(-3);
+return mine.length?'Korábbi beszélgetések összefoglalói (a modell írta, a felhasználó jóváhagyta; értelmezés, nem biztos tény):\n'+mine.map(m=>m.date.slice(0,10)+':\n'+m.text).join('\n'):'';}
+function buildSystemPrompt(data,settings){
+const parts=[];
+const prof=buildProfileBlock(data.profile);if(prof)parts.push(prof);
+const anc=buildAnchorBlock(data.horgony,settings.member,8);if(anc.text)parts.push(anc.text);
+const sm=buildSummaryBlock(data.mems);if(sm)parts.push(sm);
+if(data.echo.length)parts.push('Régi Echo memória-mag:\n'+data.echo.map(e=>'- '+e).join('\n'));
+return LumenOntology.getMasterDirective(parts.join('\n\n'),{trias:!!settings.trias});}
+
+/* ---- 3. Beszélgetés-összefoglaló → Horgony-Kapu v0.3 kompatibilis bejegyzés ---- */
+function normalizeSummaryLines(t){return s(t).split(/\r?\n/).map(l=>l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').trim()).filter(Boolean).slice(0,5);}
+function makeSummaryMem(lines,model,now){
+const o={ki:SUMMARY_KI,title:'Beszélgetés-összefoglaló '+budapestNow(true,now),text:lines.map(l=>'- '+l).join('\n'),tag:'[Saját álláspont]',claim_type:'ertelmezes',certainty:'nyitott',self:s(model),ui:'Koevolúciós Chat-Kapu v'+VERSION,date:budapestNow(false,now),src:SUMMARY_SOURCE};
+return normMem(o);}
+function addSummary(data,mem){const d=JSON.parse(JSON.stringify(data));if(d.mems.some(m=>m.id===mem.id))return {data:d,added:false};d.mems.push(mem);return {data:d,added:true};}
+function chatToApi(chat){return chat.messages.map(m=>({role:m.role,content:m.content}));}
+
+/* ================= Felület ================= */
+function initUi(){
+const $=id=>document.getElementById(id);
+const st={data:normData(null),settings:{preset:'ollama',endpoint:PRESETS.ollama.url,model:'',stream:false,member:'',trias:false},apiKey:'',keyMode:'memory',mode:'live',chatId:null,probe:null,busy:false,pendingSummary:null,demo:DEMO_CONVERSATION.map((m,i)=>({id:'demo-'+i,role:m.role,content:m.content,ts:''}))};
+const lsGet=(st_,k)=>{try{return st_.getItem(k);}catch(e){return null;}};
+try{const d=lsGet(localStorage,LS_DATA);if(d)st.data=normData(JSON.parse(d));}catch(e){}
+try{const d=lsGet(localStorage,LS_SETTINGS);if(d)Object.assign(st.settings,JSON.parse(d));}catch(e){}
+{const sk=lsGet(sessionStorage,SS_KEY),lk=lsGet(localStorage,LS_KEY);
+if(sk){st.apiKey=sk;st.keyMode='session';}else if(lk){st.apiKey=lk;st.keyMode='device';}}
+const lastOpen=st.data.chats.filter(c=>!c.archived).slice(-1)[0];st.chatId=lastOpen?lastOpen.id:null;
+
+const saveData=()=>{try{localStorage.setItem(LS_DATA,JSON.stringify(st.data));}catch(e){note('A böngésző nem engedte a helyi mentést: '+(e.message||e),'err');}};
+const saveSettings=()=>{try{localStorage.setItem(LS_SETTINGS,JSON.stringify(st.settings));}catch(e){}};
+function setKey(k,mode){st.apiKey=k;st.keyMode=k?mode:'memory';
+try{localStorage.removeItem(LS_KEY);sessionStorage.removeItem(SS_KEY);
+if(k&&mode==='session')sessionStorage.setItem(SS_KEY,k);else if(k&&mode==='device')localStorage.setItem(LS_KEY,k);}catch(e){}}
+const curChat=()=>st.data.chats.find(c=>c.id===st.chatId)||null;
+function ensureChat(){let c=curChat();if(!c||c.archived){c={id:newId('c'),created:budapestNow(),archived:false,messages:[]};st.data.chats.push(c);st.chatId=c.id;}return c;}
+function addMsg(chat,role,content){const m={id:newId('m'),role,content,ts:budapestNow()};chat.messages.push(m);return m;}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function note(text,cls){const d=el('div','sys '+(cls||''),text);$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;return d;}
+function setStatus(id,text,cls){const e=$(id);e.textContent=text;e.className='status '+(cls||'');}
+
+function who(role){return role==='user'?(st.data.profile.nev.trim()||'Te'):(st.mode==='demo'?'Minta-MI (demó)':(st.settings.member||'MI'));}
+function msgEl(m){const d=el('div','msg '+m.role);d.dataset.id=m.id;d.appendChild(el('div','who',who(m.role)));d.appendChild(el('div','body',m.content));return d;}
+function renderChat(){const box=$('chat');box.textContent='';
+if(st.mode==='demo'){for(const m of st.demo)box.appendChild(msgEl(m));}
+else{const c=curChat();
+if(!c||!c.messages.length)box.appendChild(el('div','sys','Kapu megnyitva. Írj valamit, és a beszélgetés csak ebben a böngészőben marad meg.'));
+else for(const m of c.messages)box.appendChild(msgEl(m));}
+box.scrollTop=box.scrollHeight;}
+function renderBanner(){$('demo-banner').hidden=st.mode!=='demo';$('demo-banner-text').textContent=DEMO_BANNER;document.body.classList.toggle('demo',st.mode==='demo');}
+function renderMembers(){const sel=$('hg-member');const cur=st.settings.member;sel.textContent='';
+const o0=el('option','','(nincs – csak a rólam szóló adatok)');o0.value='';sel.appendChild(o0);
+for(const m of members(st.data.horgony)){const o=el('option','',m);o.value=m;sel.appendChild(o);}
+sel.value=cur;if(sel.value!==cur){st.settings.member='';sel.value='';}}
+function renderArchive(){const box=$('archive');box.textContent='';
+const arch=st.data.chats.filter(c=>c.archived&&c.messages.length);
+$('archive-count').textContent=String(arch.length);
+if(!arch.length){box.appendChild(el('small','','Még nincs archivált beszélgetés.'));return;}
+for(const c of arch.slice().reverse()){const row=el('div','arch-row');
+const first=c.messages[0]?c.messages[0].content.slice(0,50):'';
+row.appendChild(el('span','',(c.created||'').slice(0,10)+' · '+c.messages.length+' üzenet · '+first));
+const b=el('button','ghost small','Visszaállítás');b.type='button';b.dataset.restore=c.id;
+b.addEventListener('click',()=>{c.archived=false;st.chatId=c.id;st.mode='live';saveData();renderAll();});
+row.appendChild(b);box.appendChild(row);}}
+function renderForm(){$('preset').value=st.settings.preset;$('endpoint').value=st.settings.endpoint;$('model').value=st.settings.model;$('stream').checked=!!st.settings.stream;$('trias').checked=!!st.settings.trias;
+$('apikey').value=st.apiKey;$('key-session').checked=st.keyMode==='session';$('key-device').checked=st.keyMode==='device';
+for(const f of PROFILE_FIELDS)$('p-'+f).value=st.data.profile[f];}
+function renderAll(){renderBanner();renderChat();renderMembers();renderArchive();}
+
+/* --- súgódoboz (CORS / file://) --- */
+function renderHelp(box,info){box.textContent='';box.hidden=false;box.appendChild(el('strong','',info.title));
+for(const l of info.lines)box.appendChild(el('p','',l));
+for(const c of info.commands){const row=el('div','cmdrow');row.appendChild(el('code','',c));const b=el('button','ghost small','Másolás');b.type='button';
+b.addEventListener('click',()=>{try{navigator.clipboard.writeText(c.replace(/^Windows: /,'').replace(/\s{2,}\(.*$/,''));b.textContent='Másolva';}catch(e){b.textContent='Jelöld ki és másold';}});row.appendChild(b);box.appendChild(row);}}
+function showHelp(info){renderHelp($('help-box'),info);if(!$('start').hidden)renderHelp($('start-help'),info);}
+
+/* --- indítás, automatikus keresés --- */
+function hideStart(){$('start').hidden=true;}
+function applyPreset(id){st.settings.preset=id;if(id!=='custom')st.settings.endpoint=PRESETS[id].url;saveSettings();renderForm();}
+function startFound(){const p=st.probe;if(!p)return;st.mode='live';applyPreset(p.id);if(!st.settings.model&&p.models[0])st.settings.model=p.models[0];saveSettings();renderForm();hideStart();renderAll();$('input').focus();}
+function fillModels(models){const dl=$('models');dl.textContent='';for(const m of models){const o=document.createElement('option');o.value=m;dl.appendChild(o);}}
+async function runProbe(manual){
+let res;try{res=await probeLocal(window.fetch?window.fetch.bind(window):undefined,PROBE_TIMEOUT_MS);}catch(e){res=[];}
+const found=res.filter(r=>r.status==='found');
+if(found.length){st.probe=found[0];fillModels(found[0].models);
+const names={ollama:'Ollama',lmstudio:'LM Studio'};
+$('probe-found-text').textContent='Megtaláltam a gépeden futó MI-t: '+found.map(f=>names[f.id]+(f.models.length?' ('+f.models.slice(0,3).join(', ')+')':'')).join(', ')+'.';
+$('probe-found').hidden=false;if(manual)setStatus('conn-status','Megtaláltam: '+found[0].url,'ok');return res;}
+$('probe-found').hidden=true;
+const cors=res.find(r=>r.status==='cors');
+if(cors)showHelp(corsHelp(cors.url,location.protocol));
+else if(manual)setStatus('conn-status','Nem találtam helyi MI-t a szokásos címeken (11434, 1234).','');
+return res;}
+
+/* --- küldés --- */
+function apiOpts(messages,extra){return Object.assign({endpoint:st.settings.endpoint,model:st.settings.model,apiKey:st.apiKey,messages,stream:false},extra||{});}
+function explain(e){
+if(e&&e.name==='AbortError')return 'Megszakítva.';
+if(isNetworkError(e)){showHelp(corsHelp(st.settings.endpoint,location.protocol));return 'Nem értem el a modellt (hálózati vagy CORS hiba). Súgó a beszélgetés alatt.';}
+if(e&&e.kind==='http'){if(e.status===401||e.status===403)return 'A szerver elutasította a kulcsot ('+e.status+'). Ellenőrizd az API-kulcsot.';
+if(e.status===404)return 'A szerver nem találja a modellt vagy a végpontot (404). Ellenőrizd a modell nevét és a címet. '+e.message;
+return 'A szerver hibát adott ('+e.status+'): '+e.message;}
+return 'Hiba: '+s(e&&e.message);}
+function ready(){if(!st.settings.endpoint.trim()){note('Add meg a végpont címét a Kapcsolat panelen.','err');return false;}
+if(!st.settings.model.trim()){note('Add meg a modell nevét a Kapcsolat panelen (pl. llama3.2).','err');return false;}return true;}
+async function send(text){
+text=s(text).trim();if(!text||st.busy)return;
+if(st.mode==='demo'){st.demo.push({id:newId('d'),role:'user',content:text,ts:''});renderChat();note(DEMO_NOTE,'err');return;}
+if(!ready())return;
+const chat=ensureChat();addMsg(chat,'user',text);saveData();renderChat();
+st.busy=true;$('send').disabled=true;$('help-box').hidden=true;
+const wait=note('Várom a választ…','');
+try{
+const messages=[{role:'system',content:buildSystemPrompt(st.data,st.settings)}].concat(chatToApi(chat));
+let live=null;
+const reply=await chatCompletion(apiOpts(messages,{stream:st.settings.stream,onDelta:(c,all)=>{if(!live){wait.remove();live=msgEl({id:'live',role:'assistant',content:''});$('chat').appendChild(live);}live.querySelector('.body').textContent=all;$('chat').scrollTop=$('chat').scrollHeight;}}));
+addMsg(chat,'assistant',reply);saveData();renderChat();
+}catch(e){renderChat();note(explain(e),'err');}
+finally{st.busy=false;$('send').disabled=false;}}
+
+/* --- "Mit tudjon rólad?" --- */
+function showPrompt(){const p=$('prompt-view');p.textContent=buildSystemPrompt(st.data,st.settings);$('prompt-box').hidden=false;}
+async function summarize(){
+if(st.mode==='demo'){note(DEMO_NOTE,'err');return;}
+const chat=curChat();
+if(!chat||!chat.messages.length){setStatus('sum-status','Még nincs mit összefoglalni: előbb beszélgess.','err');return;}
+if(!ready())return;
+setStatus('sum-status','Kérem a modelltől az 5 soros összefoglalót…','');st.busy=true;
+try{
+const messages=[{role:'system',content:buildSystemPrompt(st.data,st.settings)}].concat(chatToApi(chat),[{role:'user',content:SUMMARY_INSTRUCTION}]);
+const out=await chatCompletion(apiOpts(messages));
+const lines=normalizeSummaryLines(out);
+if(!lines.length)throw new KapuError('A modell üres összefoglalót adott. Semmit nem mentettem.');
+$('sum-text').value=lines.join('\n');$('sum-box').hidden=false;setStatus('sum-status','Nézd át, javítsd, és csak utána mentsd. Szerkeszthető.','ok');
+}catch(e){setStatus('sum-status',e instanceof KapuError?e.message:explain(e),'err');}
+finally{st.busy=false;}}
+function saveSummary(){
+const lines=normalizeSummaryLines($('sum-text').value);
+if(!lines.length){setStatus('sum-status','Üres az összefoglaló, nem mentettem.','err');return;}
+const r=addSummary(st.data,makeSummaryMem(lines,st.settings.model,new Date()));
+st.data=r.data;saveData();$('sum-box').hidden=true;
+setStatus('sum-status',r.added?'Elmentve. A következő beszélgetésben a modell már tudni fogja. Exportálni a Horgony-exporttal tudod.':'Ez az összefoglaló már el van mentve.','ok');}
+
+/* --- fájlok --- */
+function readFile(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=()=>rej(new Error('olvasási hiba'));r.readAsText(file);});}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+
+/* --- események --- */
+$('go-local').addEventListener('click',()=>{if(st.probe)return startFound();applyPreset('ollama');hideStart();$('conn').open=true;$('conn-hint').hidden=false;$('model').focus();});
+$('go-key').addEventListener('click',()=>{applyPreset('openai');hideStart();$('conn').open=true;$('apikey').focus();});
+$('go-demo').addEventListener('click',()=>{st.mode='demo';hideStart();renderAll();});
+$('probe-start').addEventListener('click',startFound);
+$('btn-start').addEventListener('click',()=>{$('start').hidden=false;});
+$('demo-exit').addEventListener('click',()=>{st.mode='live';renderAll();});
+$('preset').addEventListener('change',e=>applyPreset(e.target.value));
+$('endpoint').addEventListener('input',e=>{st.settings.endpoint=e.target.value;const m=Object.keys(PRESETS).find(k=>PRESETS[k].url&&PRESETS[k].url===e.target.value.trim());st.settings.preset=m||'custom';$('preset').value=st.settings.preset;saveSettings();});
+$('model').addEventListener('input',e=>{st.settings.model=e.target.value;saveSettings();});
+$('stream').addEventListener('change',e=>{st.settings.stream=e.target.checked;saveSettings();});
+$('trias').addEventListener('change',e=>{st.settings.trias=e.target.checked;saveSettings();});
+$('hg-member').addEventListener('change',e=>{st.settings.member=e.target.value;saveSettings();});
+const keyMode=()=>$('key-device').checked?'device':($('key-session').checked?'session':'memory');
+$('apikey').addEventListener('input',e=>setKey(e.target.value.trim(),keyMode()));
+$('key-session').addEventListener('change',e=>{if(e.target.checked)$('key-device').checked=false;setKey(st.apiKey,keyMode());});
+$('key-device').addEventListener('change',e=>{if(e.target.checked)$('key-session').checked=false;setKey(st.apiKey,keyMode());});
+$('btn-probe').addEventListener('click',()=>{setStatus('conn-status','Keresem a gépeden futó MI-t…','');runProbe(true);});
+for(const f of PROFILE_FIELDS)$('p-'+f).addEventListener('input',e=>{st.data.profile[f]=e.target.value;saveData();});
+$('btn-showprompt').addEventListener('click',showPrompt);
+$('btn-summarize').addEventListener('click',summarize);
+$('sum-save').addEventListener('click',saveSummary);
+$('sum-cancel').addEventListener('click',()=>{$('sum-box').hidden=true;setStatus('sum-status','Nem mentettem.','');});
+$('composer').addEventListener('submit',e=>{e.preventDefault();const t=$('input').value;$('input').value='';send(t);});
+$('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));}});
+$('btn-newchat').addEventListener('click',()=>{const c=curChat();if(c&&c.messages.length)c.archived=true;st.chatId=null;st.mode='live';saveData();renderAll();});
+$('btn-export').addEventListener('click',()=>{download('chat-kapu-export-v'+VERSION+'.json',buildExport(st.data,st.apiKey));setStatus('data-status','Export letöltve. A kulcs soha nem kerül bele.','ok');});
+$('btn-hg-export').addEventListener('click',()=>{download('horgony-kapu-export-chat-kapu-v'+VERSION+'.json',buildHorgonyExport(st.data,st.apiKey));setStatus('data-status','Horgony-export (v0.3 formátum) letöltve.','ok');});
+$('imp-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+try{const r=importChatPack(st.data,await readFile(f));st.data=r.data;saveData();renderForm();renderAll();setStatus('data-status',reportText(r.report),'ok');}
+catch(err){setStatus('data-status',err instanceof KapuError?err.message:'Hiba: '+s(err&&err.message),'err');}
+e.target.value='';});
+$('hg-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+try{const hg=parseHorgony(await readFile(f));st.data=addHorgony(st.data,hg);saveData();renderAll();setStatus('hg-status','Beolvasva: '+hg.keys.length+' Hangkulcs, '+hg.mems.length+' bejegyzés. Válassz tagot.','ok');}
+catch(err){setStatus('hg-status',err instanceof KapuError?err.message:'Hiba: '+s(err&&err.message),'err');}
+e.target.value='';});
+$('hg-ls').addEventListener('click',()=>{
+try{const raw=localStorage.getItem(HORGONY_LS);if(!raw){setStatus('hg-status','Ebben a böngészőben/oldalon nincs Horgony-Kapu v0.3 adat (más fájlból vagy címről nyitottad). Használd a fájl-beolvasást.','err');return;}
+const hg=normDb(JSON.parse(raw));st.data=addHorgony(st.data,hg);saveData();renderAll();setStatus('hg-status','Beolvasva a böngészőből: '+hg.keys.length+' Hangkulcs, '+hg.mems.length+' bejegyzés.','ok');}
+catch(err){setStatus('hg-status','Nem sikerült beolvasni: '+s(err&&err.message),'err');}});
+$('echo-btn').addEventListener('click',()=>{const e=new EchoMemory();const t=$('echo-in').value.trim();
+if(!t){setStatus('hg-status','A memória-mag mező üres.','err');return;}
+if(e.load(t)){for(const m of e.coreMemories)if(st.data.echo.indexOf(m)<0)st.data.echo.push(m);saveData();$('echo-in').value='';setStatus('hg-status','Echo memória-mag befogadva ('+e.coreMemories.length+' elem).','ok');}
+else setStatus('hg-status','A memória-mag sérült vagy nem a régi Kapu formátuma.','err');});
+
+renderForm();renderAll();
+$('probe-found').hidden=true;
+runProbe(false);
+}
+if(typeof document!=='undefined'&&document.getElementById('app'))initUi();
+if(typeof module!=='undefined'&&module.exports){module.exports={VERSION,SCHEMA_VERSION,TIMEZONE,SLOGAN,LS_DATA,LS_SETTINGS,LS_KEY,SS_KEY,PRESETS,PROBE_TIMEOUT_MS,DEMO_BANNER,DEMO_CONVERSATION,SUMMARY_INSTRUCTION,ANCHOR_LINE,CONFLICT,PROFILE_FIELDS,
+chatCompletion,isNetworkError,corsHelp,probeLocal,probeOne,EchoMemory,LumenOntology,emptyData,normData,mergeData,buildExport,buildHorgonyExport,importChatPack,parseHorgony,addHorgony,members,buildAnchorBlock,buildProfileBlock,buildSummaryBlock,buildSystemPrompt,normalizeSummaryLines,makeSummaryMem,addSummary,KapuError,ApiError,normDb,normMem,sha256js,budapestNow,reportText,scrubSecret};}
+
+</script>
+</body>
+</html>

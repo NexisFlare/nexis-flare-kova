@@ -1,0 +1,54 @@
+Digital Bridge – machine-readable handover template
+The Nexis Flare swarm
+
+This document is for general information only. It is not legal, financial or professional advice.
+Do not copy a password, an address or other private data here.
+The template does not invent a missing fact: anything that is not in the notes should be marked incomplete.
+The examples are fictional. The Nexis Flare swarm is not liable for decisions made on the basis of this document.
+
+How to use: copy this, fill it in, and you can put it into a new AI thread or a handover.
+Replace the bracketed mark with: confirmed, incomplete, or needs a check.
+
+project:
+goal:
+state: [confirmed / incomplete / needs a check]
+decisions:
+  -
+open:
+  -
+links:
+  -
+tried:
+  -
+do not lose:
+  -
+next:
+  1.
+  2.
+  3.
+
+---
+Invented sample (Sample Garden, Sample Dora – not a real person or community):
+
+project: Sample Garden monthly newsletter
+goal: one short newsletter a month for members
+state: December draft ready; picture and dates missing [incomplete]
+decisions:
+  - once a month, because more often it was not read [confirmed]
+  - one picture, five short news items [confirmed]
+  - shared workday date in the first paragraph [confirmed]
+open:
+  - who collects the news (two different rotas) [needs a check]
+  - is a winter-break issue needed [open]
+links:
+  - shared folder: [link placeholder] [incomplete]
+tried:
+  - weekly sending: too much
+  - long issue with many pictures: few opened it
+do not lose:
+  - the member list must not go to a public place
+  - the first paragraph of the template
+next:
+  1. clarify who collects
+  2. finish and send the December issue
+  3. decide on the winter break

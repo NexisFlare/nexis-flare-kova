@@ -1,0 +1,54 @@
+Digitális Híd – gépolvasható átadósablon
+Nexis Flare raj
+
+Ez a dokumentum tájékoztató jellegű. Nem jogi, pénzügyi vagy szakmai tanács.
+Ne másolj ide jelszót, címet vagy más magánadatot.
+A sablon nem talál ki hiányzó tényt: ami nincs a jegyzetekben, azt hiányosnak jelöld.
+A példák kitaláltak. A Nexis Flare raj nem vállal felelősséget a dokumentum alapján hozott döntésekért.
+
+Használat: másold ki, töltsd ki, és ezt teheted új AI-szálba vagy átadásba.
+A zárójeles jelzést cseréld: biztos, hiányos vagy ellenőrizendő.
+
+projekt:
+cél:
+állapot: [biztos / hiányos / ellenőrizendő]
+döntések:
+  -
+nyitott:
+  -
+linkek:
+  -
+próbáltuk:
+  -
+ne vesszen el:
+  -
+következő:
+  1.
+  2.
+  3.
+
+---
+Kitalált minta (Minta Kert, Minta Dóra – nem valós személy vagy közösség):
+
+projekt: Minta Kert havi hírlevél
+cél: havonta egy rövid hírlevél a tagoknak
+állapot: decemberi vázlat kész; kép, dátumok hiányoznak [hiányos]
+döntések:
+  - havonta egyszer, mert gyakrabban nem olvasták [biztos]
+  - egy kép, öt rövid hír [biztos]
+  - közös munka dátuma az első bekezdésben [biztos]
+nyitott:
+  - ki gyűjti a híreket (két eltérő beosztás) [ellenőrizendő]
+  - kell-e téli szünet-szám [nyitott]
+linkek:
+  - megosztott mappa: [link helye] [hiányos]
+próbáltuk:
+  - heti küldés: túl sok
+  - hosszú, képes szám: kevesen nyitották meg
+ne vesszen el:
+  - a tagok listája nem kerülhet nyilvános helyre
+  - a sablon első bekezdése
+következő:
+  1. tisztázni, ki gyűjt
+  2. decemberi szám befejezése és kiküldése
+  3. téli szünet eldöntése

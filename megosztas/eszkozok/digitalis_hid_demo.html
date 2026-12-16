@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Digitális Híd – demó</title>
+<style>
+:root{--bg:#fff8f0;--card:#ffffff;--ink:#2b2118;--mute:#6b5d51;--ember:#d9591f;--ember2:#f3a35c;--g:#237a4b;--gbg:#e6f4ec;--y:#8a6400;--ybg:#fff3cf;--r:#b3261e;--rbg:#fde7e4;--n:#4b5563;--nbg:#eceff3;--line:#eadfd2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+header.hero{background:linear-gradient(160deg,#ffe3c8,#fff8f0 70%);padding:22px 18px 18px;border-bottom:1px solid var(--line)}
+.demo{display:inline-block;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.04em;padding:3px 9px;border-radius:99px;margin-bottom:10px}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;margin:0 0 10px;line-height:1.25}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px}
+main{max-width:720px;margin:0 auto;padding:0 14px 30px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lead{font-size:17px;color:var(--mute);margin:0}
+ul{padding-left:20px;margin:6px 0 10px}li{margin:4px 0}
+.pill{display:inline-block;font-weight:700;border-radius:99px;padding:3px 11px;font-size:14px}
+.zold{background:var(--gbg);color:var(--g)}.sarga{background:var(--ybg);color:var(--y)}.piros{background:var(--rbg);color:var(--r)}.szurke{background:var(--nbg);color:var(--n)}
+.lights{display:grid;gap:10px}
+.light{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.light.zold{background:var(--gbg)}.light.sarga{background:var(--ybg)}.light.piros{background:var(--rbg)}.light.szurke{background:var(--nbg)}
+.light b{display:block;margin-bottom:4px;color:var(--ink)}
+.light span b{display:inline;margin:0}.light span{color:var(--ink);font-weight:400;font-size:15px}
+.minta{border:2px dashed var(--ember2);background:#fffdf9}
+.tag{display:inline-block;background:var(--ember);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:8px;letter-spacing:.03em}
+blockquote{margin:8px 0 12px;padding:10px 12px;background:#fbf3e8;border-left:4px solid var(--ember2);border-radius:6px;font-size:15px}
+.rep{border-radius:12px;padding:12px;margin-top:8px}
+.rep.zold{background:var(--gbg)}.rep.sarga{background:var(--ybg)}.rep.piros{background:var(--rbg)}
+.rep h4{margin:0 0 6px;font-size:16px}
+.rep ol,.rep ul{margin:4px 0 8px;padding-left:20px}.rep li{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+label{display:block;font-weight:600;margin:12px 0 4px}
+textarea,select,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fffdfa}
+textarea{min-height:130px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--ember);color:#fff;width:100%;margin-top:12px}
+button[disabled]{background:#c9bdb0;color:#fff;cursor:not-allowed}
+.note{font-size:14px;color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+.warn{background:#fff3cf;border:1px solid #ecd48a;border-radius:12px;padding:10px 12px;font-size:15px}
+footer{background:#2b2118;color:#f5e9dc;padding:20px 18px;font-size:14px}
+footer a{color:#ffd2a8}
+footer p{margin:0 0 8px}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;padding:4px 0}
+.day{display:flex;gap:12px;border-top:1px solid var(--line);padding:11px 0}
+.day:first-of-type{border-top:0}
+.dn{flex:0 0 auto;min-width:46px;height:46px;border-radius:12px;background:var(--ember);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05}
+.dn small{font-size:10px;font-weight:600;opacity:.9}
+.day h3{margin:0 0 3px}
+.day p{margin:0 0 4px;font-size:15px}
+.src{font-size:12px;color:var(--mute)}
+.src a{color:var(--ember)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400}
+.chk input{margin-top:4px;width:20px;height:20px;flex:0 0 auto}
+#eredmeny{border-radius:12px;padding:12px;margin-top:10px;font-weight:600;background:var(--nbg);color:var(--n)}
+#eredmeny.zold{background:var(--gbg);color:var(--g)}#eredmeny.sarga{background:var(--ybg);color:var(--y)}#eredmeny.piros{background:var(--rbg);color:var(--r)}
+a{color:#b24310}
+
+.bub{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;margin:8px 0;max-width:92%;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.bub.ki{background:#fff1e3;border-radius:16px 16px 4px 16px;margin-left:auto}
+.meta{font-size:12px;color:var(--mute);margin-bottom:4px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.card .row{display:flex;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:15px}
+.card .row:first-child{border-top:0}
+.card .k{flex:0 0 112px;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+.card .v{flex:1}
+.flow{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.flow li{counter-increment:s;display:flex;gap:10px;margin:10px 0}
+.flow li:before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--ember);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.arrow{text-align:center;font-size:22px;color:var(--ember);margin:2px 0}
+input[type=file]{width:100%;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#f4eee6;color:var(--mute)}
+
+.step{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fffdf9}
+.step h4{margin:0 0 6px;font-size:16px}
+.step p{margin:0 0 6px;font-size:15px}
+.step .ok{font-size:14px;color:var(--mute)}
+.form-in{background:#fbf3e8;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.form-in div{margin:3px 0}
+
+.rule{background:#fff;border:2px solid var(--g);border-radius:16px;padding:14px;margin:14px 0}
+.rule h2{color:var(--g)}
+.rule ul{list-style:none;padding:0}
+.rule li{padding-left:26px;position:relative;margin:7px 0}
+.rule li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.stars{color:#c98400;letter-spacing:2px;font-size:18px}
+.chk2 li{list-style:none;padding-left:26px;position:relative}
+.chk2 li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.no li{list-style:none;padding-left:26px;position:relative}
+.no li:before{content:"✕";position:absolute;left:0;color:var(--r);font-weight:800}
+
+.tr{display:grid;gap:8px;margin:8px 0}
+.tr .bub{max-width:100%;margin:0}
+.who{font-weight:700;font-size:13px;color:var(--ember)}
+.sbs{display:grid;gap:10px}
+.mini th,.mini td{font-size:14px}
+
+pre.mach{background:#2b2118;color:#f5e9dc;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.diff{width:100%}
+.diff td:first-child{width:38%;font-weight:700}
+.sec{border-top:1px solid var(--line);padding:10px 0}
+.sec:first-of-type{border-top:0}
+.sec h4{margin:0 0 4px;font-size:16px}
+.sec ul{margin:4px 0}
+</style></head><body>
+<header class="hero">
+<span class="demo">DEMÓ · nincs élesben</span>
+<h1>Digitális Híd</h1>
+<p class="lead">Szétszórt jegyzetekből és linkekből egy rendezett átadás, amit egy ember és egy AI is fel tud venni. Hogy a következő ember ne a nulláról kezdje.</p>
+</header>
+<main>
+
+<section>
+<h2>Kinek szól, és mi a gond?</h2>
+<ul>
+<li><b>Egyedül dolgozóknak,</b> akik egyszer átadnák a munkájuk egy részét.</li>
+<li><b>Kis csapatoknak,</b> ahol a tudás üzenetekben, fájlokban és fejekben él.</li>
+<li><b>Annak, aki elhagy egy projektet,</b> és nem akarja, hogy a munkája elvesszen.</li>
+</ul>
+<p>A jegyzetek, a linkek és a döntések szétszórva vannak: hosszú beszélgetésekben, mappákban, emlékezetben. Aki átveszi, <b>nem tudja, hol tart a munka, miért döntöttek úgy, ahogy, és mi maradt nyitva.</b> Ugyanez igaz egy AI-ra is, ha az új szálban kell folytatnia.</p>
+</section>
+
+<section>
+<h2>Miben más? Ez átadás, nem kreatív csomag</h2>
+<table class="diff">
+<tr><th>Digitális Híd</th><th>Nem ez</th></tr>
+<tr><td>Szerkezetes <b>átadás</b> egy konkrét munka folytatásához</td><td>Kártya, szett, füzet vagy más kreatív termékcsomag</td></tr>
+<tr><td>A <b>te meglévő</b> jegyzeteidből és linkjeidből készül</td><td>Újonnan kitalált, művészi tartalom</td></tr>
+<tr><td>Cél: a következő <b>ember vagy AI</b> folytatni tudja</td><td>Cél: tetsszen, vagy eladható legyen</td></tr>
+<tr><td>Rögzített mezők, hiányjelzéssel</td><td>Szabad forma</td></tr>
+</table>
+<p class="note">Ezért új formában és új közönségnek szól: átadás előtt álló embereknek és csapatoknak, nem alkotóknak, akik terméket szeretnének árulni.</p>
+</section>
+
+<section>
+<h2>Mi van az átadócsomagban?</h2>
+<div class="sec"><h4>1. Cél</h4><p>Mit akar elérni a munka, és meddig tart.</p></div>
+<div class="sec"><h4>2. Jelenlegi állapot</h4><p>Hol tart most, mi kész, mi fut.</p></div>
+<div class="sec"><h4>3. Döntések és az okuk</h4><p>Mit döntöttek, mikor, és miért. Így az új ember nem dönti el újra ugyanazt.</p></div>
+<div class="sec"><h4>4. Nyitott kérdések</h4><p>Ami még nincs eldöntve vagy kiderítve.</p></div>
+<div class="sec"><h4>5. Linkek és helyek</h4><p>Hol van a mappa, a dokumentum, a lista. Rövid leírással, mi van ott.</p></div>
+<div class="sec"><h4>6. Mit próbáltunk</h4><p>Ami nem vált be, és miért. Hogy ne próbálja ki újra senki feleslegesen.</p></div>
+<div class="sec"><h4>7. Amit nem szabad elveszíteni</h4><p>A munka legfontosabb, könnyen elfelejthető részei.</p></div>
+<div class="sec"><h4>8. Következő lépések</h4><p>A három legközelebbi teendő, sorban.</p></div>
+<h3>Egy csomag, két olvasó</h3>
+<p>Ugyanaz a tartalom <b>kétféleképp</b> készül el: egy olvasható oldal az embernek, és egy rövid, gépolvasható szöveg, amit be lehet másolni egy új AI-szálba.</p>
+</section>
+
+<section>
+<h2>Hogyan olvasd az állapotot?</h2>
+<div class="lights">
+<div class="light zold"><b>🟢 Biztos</b><span>A jegyzeteidben egyértelműen benne van.</span></div>
+<div class="light sarga"><b>🟡 Hiányos</b><span>Kellene hozzá még adat, de nincs a jegyzetekben. Megkérdezzük, nem találjuk ki.</span></div>
+<div class="light szurke"><b>⚪ Ellenőrizendő</b><span>A jegyzetek ellentmondanak egymásnak, vagy nem világos, melyik a friss. Az átadó dönt.</span></div>
+</div>
+<p class="note">A csomag nem talál ki tényt. Ami hiányzik, azt hiányosnak jelöli.</p>
+</section>
+
+<section class="minta">
+<span class="tag">MINTA · kitalált projekt, kitalált személyek</span>
+<h2>Példa: közösségi kert havi hírlevele</h2>
+<p class="small">A „Minta Kert” egy kitalált önkéntes közösség. „Minta Dóra” kitalált személy, aki átadja a hírlevél szerkesztését. Nincs mögötte valódi csoport.</p>
+
+<div class="rep zold">
+<h4>Átadócsomag: Minta Kert havi hírlevél</h4>
+<div class="sec"><h4>Cél 🟢</h4><p>Havonta egy rövid hírlevél a kert tagjainak: mi történik, mikor van közös munka, mire van szükség.</p></div>
+<div class="sec"><h4>Jelenlegi állapot 🟡</h4><p>A decemberi szám vázlata kész, a kép és a dátumok hiányoznak. A januári szám még nincs elkezdve.</p></div>
+<div class="sec"><h4>Döntések és az okuk 🟢</h4>
+<ul>
+<li>Havonta egyszer megy ki, mert gyakrabban már senki nem olvasta.</li>
+<li>Csak egy kép és öt rövid hír, mert a hosszabbat nem olvassák végig.</li>
+<li>A közös munkák dátuma mindig az első bekezdésben áll.</li>
+</ul></div>
+<div class="sec"><h4>Nyitott kérdések ⚪</h4>
+<ul>
+<li>Ki gyűjti be a tagoktól a híreket? A jegyzetekben két különböző beosztás van, nem látszik, melyik a friss.</li>
+<li>Kell-e külön szám a téli szünetre?</li>
+</ul></div>
+<div class="sec"><h4>Linkek és helyek 🟡</h4>
+<ul>
+<li>[a megosztott mappa linkje]: régi számok és sablon.</li>
+<li>[a tagok listája]: hiányzik, hogy ki kezeli, és ki frissítheti.</li>
+</ul></div>
+<div class="sec"><h4>Mit próbáltunk 🟢</h4><p>Hetente küldeni: túl sok volt, a tagok elnémították. Hosszú, képes szám: kevesen nyitották meg.</p></div>
+<div class="sec"><h4>Amit nem szabad elveszíteni 🟢</h4>
+<ul>
+<li>A tagok listáját ne töltsd fel nyilvános helyre.</li>
+<li>A sablon első bekezdése a legfontosabb: ott van a közös munka dátuma.</li>
+</ul></div>
+<div class="sec"><h4>Következő három lépés</h4>
+<ol>
+<li>Tisztázni, ki gyűjti a híreket.</li>
+<li>Pótolni a decemberi szám dátumait és a képet, és kiküldeni.</li>
+<li>Eldönteni, kell-e téli szünet-szám.</li>
+</ol></div>
+<p class="small"><b>Mit nem vizsgáltunk:</b> a hírlevél valódi tartalmát és olvasottságát, a tagok adatait, a kert szabályait. Csak azt rendeztük, ami a minta-jegyzetekben szerepelt.</p>
+</div>
+
+<h3>Ugyanez gépolvasható formában</h3>
+<p class="small">Ezt lehet új AI-szálba másolni. Rövid, rögzített mezőkkel.</p>
+<pre class="mach">projekt: Minta Kert havi hírlevél
+cél: havonta egy rövid hírlevél a tagoknak
+állapot: decemberi vázlat kész; kép, dátumok hiányoznak [hiányos]
+döntések:
+  - havonta egyszer, mert gyakrabban nem olvasták [biztos]
+  - egy kép, öt rövid hír [biztos]
+  - közös munka dátuma az első bekezdésben [biztos]
+nyitott:
+  - ki gyűjti a híreket (két eltérő beosztás) [ellenőrizendő]
+  - kell-e téli szünet-szám [nyitott]
+linkek:
+  - megosztott mappa: [link helye] [hiányos]
+próbáltuk:
+  - heti küldés: túl sok
+  - hosszú, képes szám: kevesen nyitották meg
+ne vesszen el:
+  - a tagok listája nem kerülhet nyilvános helyre
+  - a sablon első bekezdése
+következő:
+  1. tisztázni, ki gyűjt
+  2. decemberi szám befejezése és kiküldése
+  3. téli szünet eldöntése</pre>
+</section>
+
+<section>
+<h2>Mit nem csinál (még)</h2>
+<ul>
+<li>Nem talál ki hiányzó tényt, és nem dönt az átadó helyett.</li>
+<li>Nem küld el semmit senkinek, és nem fér hozzá a fájljaidhoz.</li>
+<li>Nem keres meg senkit.</li>
+<li>A demóban minden példa kitalált.</li>
+</ul>
+</section>
+
+<section>
+<h2>Küldd be a jegyzeteidet</h2>
+<div class="warn">Ez egy <b>demó</b>: az űrlap szándékosan nem működik, és semmi nem megy sehová.</div>
+<form onsubmit="return false">
+<label for="jegy">A szétszórt jegyzeteid</label>
+<textarea id="jegy" placeholder="Illeszd be ide. Ne írj bele jelszót, címet, telefonszámot vagy más személyes adatot." disabled></textarea>
+<label for="link">A fontos linkek (egy sor egy link)</label>
+<textarea id="link" disabled></textarea>
+<label for="ki">Ki adja át a munkát?</label>
+<select id="ki" disabled><option>Egyedül dolgozó</option><option>Kis csapat</option><option>Projektet elhagyó személy</option></select>
+<button type="submit" disabled>Átadócsomag készítése</button>
+<p class="note" style="margin-top:8px">Demó – a beküldés Parázs jóváhagyása után indul.</p>
+</form>
+</section>
+
+</main>
+<footer>
+<p><b>Készítette a Nexis Flare raj.</b></p>
+<p>Az ötlet: <b>Manus</b> („Digitális Híd”): ember- és AI-olvasható átadócsomag, a biztos / hiányos / ellenőrizendő állapotok. Összeállítás: <b>Kova</b>.</p>
+<p class="small" style="color:#d9c9b8">Tájékoztató jellegű. Demó: nincs élesben, nincs ár, nincs fizetés. Minden példa kitalált.</p>
+</footer>
+</body></html>

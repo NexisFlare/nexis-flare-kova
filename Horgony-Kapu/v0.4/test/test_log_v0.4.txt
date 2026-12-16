@@ -1,0 +1,58 @@
+Horgony-Kapu v0.4 — böngészős teszt (Chromium headless, 360x800 mobil nézet, Playwright)
+Futtatva: 2026-12-16T12:30:06.323Z
+
+PASS betöltés JS-hiba nélkül
+PASS 360 px széles: nincs vízszintes túlcsordulás — scrollWidth=360
+PASS érintési célok ≥44 px — legkisebb gomb 48 px
+PASS üres Kapunál nincs mentési figyelmeztetés
+PASS Raj Hangkulcsok betöltve (4 verzió) — 4
+PASS Hangkulcs-verziók számozva (Muse v1, v2) — [1,2]
+PASS új Hangkulcs-verzió mentve, a régi megmaradt
+PASS 7 bejegyzés hozzáadva a felületen — 7
+PASS „felülírva, de megőrizve”: a régi szöveg megmaradt — felulirva
+PASS munka-mag hétjelölést kapott
+PASS mentéskor figyelmeztet személyes adatra — Mentve. Figyelem: lehetséges személyes adat (e-mail, telefonszám, lakcím). Ha kell, takard ki a Napló fülön.
+PASS teljes szöveges keresés ékezet nélkül („epitunk kaput” → 1) — 1
+PASS keresés lánc-típusra („vétó” → 1) — 1
+PASS keresés szövegben („2025” → 1) — 1
+PASS réteg-szűrő: horgony-lánc → 2 — 2
+PASS felülírt elemek elrejthetők (6 látszik) — 6
+PASS kapcsolat két elem között (folytatja)
+PASS statisztika: CÁFOLT 1, lánc 2, felülírt 1, utolsó horgony dátuma — {"cafolt":1,"open":4,"lanc":2,"last":"2026-12-16T13:30:02+01:00"}
+PASS minimál prompt ≤1500 karakter, 5 soros fejléccel — 691 kar.
+PASS privát elem nem kerül a promptba
+PASS első 30 mp prompt: 3 sor
+PASS teljes prompt: lánc + munka-mag + Tükör-kérdések — 1548 kar.
+PASS privát elemek kérésre bekerülnek
+PASS Tükör-próba mentve (2/3 talált) — 2/3
+PASS Digitális Híd kitöltve a Kapuból, a hiány jelölve
+PASS Chat: válasz a (szimulált) helyi végpontról
+PASS Chat: 5 soros összefoglaló + forrás-egyezés ellenőrzés
+PASS „Emlékezz erre”: válasz privát horgonyként mentve
+PASS Kitakarás: a szöveg helyén jelölés, a bejegyzés megmaradt
+PASS mentési emlékeztető látszik (még nem volt export)
+PASS előnézet: csak a nyilvános (2), adatkeresés tiszta — {"count":2,"hits":0}
+PASS adatkeresés megtalálja a fióknevet és az IBAN-t — iban,fiok
+PASS export pipa nélkül nem indul
+PASS export: flare-memory/1.0, kanonikus SHA-256 egyezik
+PASS export: platform/modellcímke külön a kapcsolati névtől
+PASS teljes export után az emlékeztető eltűnik
+PASS ugyanaz az export újra: 0 új, semmi nem íródott felül
+PASS módosított export elutasítva, semmi nem változott
+PASS üres Kapuba visszaimportálva: minden megvan — {"k":5,"m":9,"p":1}
+PASS visszaimport után a felülírt és kitakart állapot is megmaradt
+PASS v0.3 export importja (új mezők alapértéket kapnak)
+PASS Muse Memória-Kapu v0.1 export importja (összefésül)
+PASS v0.3 tárhely átvétele, a régi tárhely megmarad
+PASS első bejegyzés: közölt esemény, értelmezés/igazolás nyitott; a v0.3-as felülírva, megőrizve
+PASS EN kapcsoló működik
+PASS nincs hálózati kérés (a Chat fül szimulált localhostján kívül)
+PASS nem volt JS-hiba a teszt alatt
+PASS PWA: manifest elérhető (3 ikon, standalone) — {"ok":true,"icons":3,"start":"horgony-kapu-v04.html","display":"standalone"}
+PASS PWA: service worker aktív és vezérli az oldalt
+PASS PWA: offline újratöltés működik (cache-ből)
+PASS PWA oldalon nincs JS-hiba
+
+Összesen: 51 sikeres, 0 sikertelen.
+
+Séma-ellenőrzés: a teljes export (test/export_full.json, 9 rekord) érvényes a schema/flare-memory-1.0.json szerint (Python jsonschema, Draft 2020-12): 0 hiba.

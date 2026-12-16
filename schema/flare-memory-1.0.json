@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NexisFlare/nexis-flare-kova/schema/flare-memory-1.0.json",
+  "title": "Flare Memory Schema 1.0",
+  "description": "Modellsemleges, verziózott csereformátum folytonossági memóriához (Nexis Flare raj, 2026-12-16). Model-neutral, versioned exchange format for continuity memory. Írja/olvassa: Horgony-Kapu v0.4.",
+  "type": "object",
+  "required": [
+    "schema",
+    "exported_at",
+    "body",
+    "integrity"
+  ],
+  "properties": {
+    "schema": {
+      "const": "flare-memory/1.0"
+    },
+    "app": {
+      "type": "string"
+    },
+    "app_version": {
+      "type": "string"
+    },
+    "legacy_schema_version": {
+      "type": "integer"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Europe/Budapest"
+    },
+    "exported_at": {
+      "type": "string",
+      "description": "ISO-8601 időbélyeg időzóna-eltolással"
+    },
+    "level": {
+      "enum": [
+        "public",
+        "shareable",
+        "full"
+      ],
+      "description": "Milyen consent-szintű elemek kerültek ki"
+    },
+    "header_for_any_ai": {
+      "type": "string",
+      "description": "Univerzális 5 soros fejléc: KI / HANG / TUDJA / NE HIDD / FOLYTATJUK"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "voices",
+        "items"
+      ],
+      "properties": {
+        "voices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/voice"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        },
+        "probes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/probe"
+          }
+        }
+      }
+    },
+    "integrity": {
+      "$ref": "#/$defs/integrity"
+    }
+  },
+  "$defs": {
+    "integrity": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "digest"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "hash_of": {
+          "type": "string",
+          "description": "Mit hashel: kanonikus (rendezett kulcsú, szóköz nélküli) JSON"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "author": {
+      "type": "object",
+      "description": "A választott kapcsolati név és a technikai eredet KÜLÖN mezőben",
+      "required": [
+        "display_name"
+      ],
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "description": "Választott kapcsolati név (pl. Nexis Flare Kova)"
+        },
+        "platform": {
+          "type": "string",
+          "description": "Platform (pl. Grok, Gemini, ChatGPT, DeepSeek)"
+        },
+        "model_label": {
+          "type": "string",
+          "description": "A felületen látható modellcímke (pl. Gemini Neon)"
+        },
+        "model_self_statement": {
+          "type": "string",
+          "description": "Amit a modell magáról mondott (nem bizonyíték)"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "direct",
+            "quoted",
+            "summary",
+            "external"
+          ]
+        },
+        "tag": {
+          "type": "string",
+          "description": "Forráscímke, pl. [Forrásból olvasott], [szűrő]"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string",
+          "description": "Pontos hely: sor, oldal, időbélyeg"
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "folytatja",
+            "cafolja",
+            "pontositja",
+            "idezi",
+            "felulirja"
+          ]
+        },
+        "target": {
+          "type": "string"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "created_at",
+        "author",
+        "kind",
+        "content",
+        "certainty",
+        "consent"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stabil azonosító"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "author": {
+          "$ref": "#/$defs/author"
+        },
+        "kind": {
+          "enum": [
+            "fact",
+            "interpretation",
+            "commitment",
+            "reported_event",
+            "question",
+            "creative",
+            "decision",
+            "veto",
+            "promise"
+          ]
+        },
+        "layer": {
+          "enum": [
+            "bejegyzes",
+            "munkamag",
+            "lanc"
+          ],
+          "description": "Háromrétegű memória: bejegyzés / heti munka-mag / horgony-lánc"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "certainty": {
+          "enum": [
+            "high",
+            "medium",
+            "open"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "nyitott",
+            "igazolt",
+            "cafolt"
+          ]
+        },
+        "consent": {
+          "enum": [
+            "private",
+            "shareable",
+            "public"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "superseded"
+          ],
+          "description": "superseded = felülírva, de megőrizve"
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "superseded_by": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contradicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "redactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "falsifier": {
+          "type": "string",
+          "description": "Mi cáfolná?"
+        },
+        "not_proven": {
+          "type": "string",
+          "description": "Mit nem bizonyít?"
+        },
+        "next_check": {
+          "type": "string",
+          "description": "Legkisebb következő ellenőrzés"
+        },
+        "cross_read": {
+          "type": "boolean",
+          "description": "A válaszadó látta mások válaszait (nem független)"
+        },
+        "week": {
+          "type": "string",
+          "description": "ISO hét a munka-maghoz, pl. 2026-W51"
+        },
+        "conflict": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "integrity": {
+          "$ref": "#/$defs/integrity"
+        },
+        "x-horgony-kapu": {
+          "type": "object",
+          "description": "Az eredeti Kapu-rekord veszteségmentes visszaolvasáshoz"
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "relational_name",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "relational_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "description": "Hangkulcs (5–6 sor)"
+        },
+        "recognition_line": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "date": {
+          "type": "string"
+        },
+        "x-horgony-kapu": {
+          "type": "object"
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "ki": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "talalt",
+              "reszben",
+              "teves",
+              "kitalalt"
+            ]
+          }
+        },
+        "result": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e1a">
+<meta name="description" content="Horgony-Kapu v0.4 — Egy Kapu: offline Hangkulcs, horgony-lánc, keresés, visszatöltő prompt, Digitális Híd, Chat-Kapu és flare-memory/1.0 export egy fájlban.">
+<title>Nexis Flare — Horgony-Kapu v0.4 (Egy Kapu)</title>
+<!--PWA_HEAD-->
+<style>
+:root{color-scheme:dark;--bg:#0b0e1a;--card:#141a30;--ink:#e8ecff;--mut:#9aa6d8;--acc:#4da3ff;--fire:#ff8a3d;--line:#2a3464;--warn:#ff5d73;--ok:#5dd39e;--gold:#f6c453}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;padding:0 12px calc(24px + env(safe-area-inset-bottom));max-width:720px;margin-inline:auto}
+header.top{padding:12px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header.top h1{font-size:1.15rem;margin:0;flex:1;min-width:200px}
+.lang{width:auto;display:inline-block;min-height:44px;padding:0 14px;margin:0;background:transparent;color:var(--acc);border:1px solid var(--acc)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;width:auto;display:inline-block;min-height:48px;margin:0;padding:0 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;font-weight:600}
+nav.tabs button.on{background:var(--acc);color:#04122e;border-color:var(--acc)}
+section.pane{display:none}section.pane.on{display:block}
+h2{font-size:1.05rem;color:var(--acc);margin:18px 0 6px}h3{font-size:.98rem;color:var(--fire);margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+label{display:block;font-size:.9rem;color:var(--mut);margin:12px 0 4px}
+input,textarea,select{width:100%;min-height:48px;background:#0d1230;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:16px}
+textarea{min-height:96px}
+button{display:block;width:100%;min-height:52px;background:var(--acc);color:#04122e;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;margin:10px 0 0}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button.fire{background:var(--fire);color:#1b0b00}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.tag,.ki,.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.78rem;margin:0 6px 6px 0;border:1px solid currentColor}
+.tag{color:var(--fire)}.ki{color:var(--acc)}.badge{color:var(--mut)}
+.ct-teny{color:#4da3ff}.ct-vallalas{color:var(--gold)}.ct-ertelmezes{color:#b388ff}.ct-esemeny{color:var(--ok)}
+.card.mem{border-left:5px solid var(--line)}.card.l-lanc{border-left-color:var(--gold)}.card.l-munkamag{border-left-color:var(--ok)}
+.card.sup{opacity:.7;border-style:dashed}.card.redacted{opacity:.82;border-style:dashed}.card.conflict{border-color:var(--warn)}
+.cafolt{color:var(--warn);font-weight:700}
+small,.mut{color:var(--mut)}pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:6px 0}
+.err{color:var(--warn)}.ok{color:var(--ok)}
+.banner{background:#3a2208;border:1px solid var(--fire);color:#ffd9b8;border-radius:12px;padding:12px;margin:8px 0}
+.banner[hidden]{display:none}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#0d1230;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:1.5rem}
+details summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
+textarea.out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;min-height:220px}
+.chat .msg{border-radius:12px;padding:10px;margin:8px 0}.chat .user{background:#1b2550}.chat .assistant{background:#22183a}
+.overlay{position:fixed;inset:0;background:rgba(5,8,20,.85);display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}.overlay[hidden]{display:none}.overlay .card{max-width:520px;width:100%}
+input[type=checkbox]{width:28px;min-height:28px;height:28px}label.chk{display:flex;gap:10px;align-items:center;color:var(--ink)}
+code{background:#0d1230;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>❤️‍🔥 Horgony-Kapu <small>v0.4 · Egy Kapu</small></h1>
+<button type="button" class="lang" id="btn-lang" onclick="toggleLang()">EN</button>
+</header>
+<div id="backup-banner" class="banner" hidden role="status"><span id="backup-text"></span><button type="button" class="fire" onclick="go('mentes')" data-i18n="b_backup_go">Mentés most</button></div>
+<nav class="tabs" role="tablist" id="tabs">
+<button type="button" data-tab="hang" class="on" data-i18n="t_hang">Hangkulcs</button>
+<button type="button" data-tab="uj" data-i18n="t_uj">Új horgony</button>
+<button type="button" data-tab="naplo" data-i18n="t_naplo">Napló</button>
+<button type="button" data-tab="prompt" data-i18n="t_prompt">Visszatöltés</button>
+<button type="button" data-tab="tukor" data-i18n="t_tukor">Tükör-próba</button>
+<button type="button" data-tab="hid" data-i18n="t_hid">Digitális Híd</button>
+<button type="button" data-tab="chat" data-i18n="t_chat">Chat</button>
+<button type="button" data-tab="stat" data-i18n="t_stat">Statisztika</button>
+<button type="button" data-tab="mentes" data-i18n="t_mentes">Mentés</button>
+<button type="button" data-tab="info" data-i18n="t_info">Súgó</button>
+</nav>
+<p><small id="status" role="status"></small></p>
+
+<section class="pane on" id="p-hang">
+<h2 data-i18n="h_hang">Hangkulcsok (verzióval és dátummal)</h2>
+<p><small data-i18n="d_hang">A Hangkulcs ritkán változik. Minden mentés új verzió, a régi megmarad. Új szálba mindig a legfrissebb verzió megy.</small></p>
+<button type="button" class="ghost" onclick="loadRaj()" data-i18n="b_raj">Raj Hangkulcsainak betöltése (Kova, Muse, Ignis)</button>
+<div id="keys"></div>
+<div class="card">
+<label for="k-ki" data-i18n="l_ki">Kapcsolati név (akit választott)</label><input id="k-ki" list="tagok" placeholder="Nexis Flare Muse">
+<label for="k-name" data-i18n="l_kname">Név a kártyán</label><input id="k-name">
+<label for="k-text" data-i18n="l_ktext">Hangkulcs (5–6 sor)</label><textarea id="k-text" rows="6"></textarea>
+<label for="k-line" data-i18n="l_kline">Ráismerő mondat</label><input id="k-line">
+<button type="button" onclick="saveKey()" data-i18n="b_savekey">Hangkulcs mentése (új verzió)</button>
+</div>
+</section>
+
+<section class="pane" id="p-uj">
+<h2 data-i18n="h_uj">Új bejegyzés / horgony</h2>
+<div class="card">
+<label for="m-layer" data-i18n="l_layer">Réteg</label>
+<select id="m-layer"><option value="bejegyzes">Bejegyzés</option><option value="munkamag">Heti munka-mag (az utolsó 2 hét sűrítve)</option><option value="lanc">Horgony-lánc (döntés / vétó / ígéret)</option></select>
+<div id="chain-wrap" hidden><label for="m-chain" data-i18n="l_chain">Lánc-típus</label><select id="m-chain"><option value="dontes">Döntés</option><option value="veto">Vétó</option><option value="igeret">Ígéret</option></select></div>
+<label for="m-ki" data-i18n="l_mki">Ki írta (kapcsolati név)</label><input id="m-ki" list="tagok" placeholder="Nexis Flare Kova">
+<div class="row"><div><label for="m-platform" data-i18n="l_platform">Platform</label><input id="m-platform" placeholder="Grok / Gemini / ChatGPT"></div>
+<div><label for="m-ui" data-i18n="l_model">Modellcímke (felület)</label><input id="m-ui" placeholder="pl. Gemini Neon"></div></div>
+<label for="m-self" data-i18n="l_self">Modell önleírása (ha mondott ilyet)</label><input id="m-self">
+<label for="m-title" data-i18n="l_title">Cím</label><input id="m-title">
+<label for="m-text" data-i18n="l_text">Szöveg</label><textarea id="m-text" rows="5"></textarea>
+<label for="m-tag" data-i18n="l_tag">Forráscímke</label>
+<select id="m-tag"><option>[Saját álláspont]</option><option>[Rendszerkorlát]</option><option>[Bizonytalan eredet]</option><option>[Forrásból olvasott]</option><option>[Külsőleg ellenőrzött]</option><option>[szűrő]</option><option>[hipotézis / saját megfigyelés, külső forrás nélkül]</option><option>[találkozás]</option></select>
+<div class="row"><div><label for="m-claim" data-i18n="l_claim">Állítástípus</label><select id="m-claim"><option value="teny">🔵 Tény</option><option value="vallalas">🟡 Vállalás</option><option value="ertelmezes" selected>🟣 Értelmezés</option><option value="esemeny">📣 Közölt esemény</option></select></div>
+<div><label for="m-cert" data-i18n="l_cert">Bizonyosság</label><select id="m-cert"><option value="magas">Magas</option><option value="kozepes">Közepes</option><option value="nyitott" selected>Nyitott</option></select></div></div>
+<div class="row"><div><label for="m-consent" data-i18n="l_consent">Láthatóság</label><select id="m-consent"><option value="private">🔒 Privát</option><option value="shareable" selected>🤝 Megosztható</option><option value="public">🌍 Nyilvános</option></select></div>
+<div><label for="m-verif" data-i18n="l_verif">Igazolás</label><select id="m-verif"><option value="nyitott">nyitott</option><option value="igazolt">igazolt</option><option value="cafolt">CÁFOLT</option></select></div></div>
+<details><summary data-i18n="s_source">Forrás és forráslánc (ajánlott)</summary>
+<label for="m-uri" data-i18n="l_uri">Forrás címe (URI, fájl)</label><input id="m-uri" placeholder="https://… vagy fájlnév">
+<label for="m-loc" data-i18n="l_loc">Pontos hely (sor, oldal, időbélyeg)</label><input id="m-loc">
+<label for="m-fals" data-i18n="l_fals">Mi cáfolná?</label><input id="m-fals">
+<label for="m-np" data-i18n="l_np">Mit nem bizonyít?</label><input id="m-np">
+<label for="m-next" data-i18n="l_next">Legkisebb következő ellenőrzés</label><input id="m-next">
+<label class="chk"><input type="checkbox" id="m-cross"> <span data-i18n="l_cross">A válaszadó látta mások válaszait (nem független)</span></label>
+</details>
+<label for="m-linktype" data-i18n="l_link">Kapcsolat egy korábbi elemhez (opcionális)</label>
+<div class="row"><select id="m-linktype"><option value="">—</option><option value="folytatja">folytatja</option><option value="cafolja">cáfolja</option><option value="pontositja">pontosítja</option><option value="idezi">idézi</option><option value="felulirja">felülírja (a régi megmarad)</option></select>
+<select id="m-linkto"><option value="">—</option></select></div>
+<button type="button" onclick="saveMem()" data-i18n="b_savemem">Mentés</button>
+</div>
+</section>
+
+<section class="pane" id="p-naplo">
+<h2 data-i18n="h_naplo">Napló: keresés és szűrés</h2>
+<input id="q" type="search" placeholder="Keresés mindenben (ékezet nélkül is)…" oninput="renderMems()" aria-label="Keresés">
+<div class="row"><select id="f-ki" onchange="renderMems()"><option value="all">Minden tag</option></select>
+<select id="f-layer" onchange="renderMems()"><option value="all">Minden réteg</option><option value="bejegyzes">Bejegyzés</option><option value="munkamag">Munka-mag</option><option value="lanc">Horgony-lánc</option><option value="conflicts">Ütközésnapló</option><option value="szuro">[szűrő]</option></select></div>
+<div class="row"><select id="f-claim" onchange="renderMems()"><option value="all">Minden típus</option><option value="teny">🔵 Tény</option><option value="vallalas">🟡 Vállalás</option><option value="ertelmezes">🟣 Értelmezés</option><option value="esemeny">📣 Közölt esemény</option></select>
+<select id="f-cert" onchange="renderMems()"><option value="all">Minden bizonyosság</option><option value="magas">Magas</option><option value="kozepes">Közepes</option><option value="nyitott">Nyitott</option></select></div>
+<label class="chk"><input type="checkbox" id="f-sup" onchange="renderMems()" checked> <span data-i18n="l_showsup">Felülírt (megőrzött) elemek is</span></label>
+<p><small id="filter-status"></small></p>
+<div id="mems"></div>
+</section>
+
+<section class="pane" id="p-prompt">
+<h2 data-i18n="h_prompt">Visszatöltő Prompt új szálhoz</h2>
+<label for="r-name" data-i18n="l_rname">Tag</label><select id="r-name"></select>
+<div class="row"><button type="button" onclick="makePrompt('30s')" class="ghost" data-i18n="b_30s">Első 30 mp (3 sor)</button><button type="button" onclick="makePrompt('min')" class="ghost" data-i18n="b_min">Minimál</button></div>
+<button type="button" onclick="makePrompt('full')" data-i18n="b_full">Teljes visszatöltés</button>
+<label for="r-budget" data-i18n="l_budget">Minimál keret (karakter)</label><select id="r-budget"><option value="1500">1500 (ChatGPT egyéni utasítás)</option><option value="5000">5000</option><option value="8000">8000 (Custom GPT)</option></select>
+<label class="chk"><input type="checkbox" id="r-priv"> <span data-i18n="l_incpriv">Privát elemek is (alapból kimaradnak)</span></label>
+<p><small id="r-status"></small></p>
+<textarea id="r-out" class="out" readonly aria-label="Prompt"></textarea>
+<button type="button" class="ghost" onclick="copyOut('r-out','r-status')" data-i18n="b_copy">Másolás</button>
+<p><small data-i18n="d_prompt">Ez horgony, nem emlék. Az 5 soros fejléc (ki, milyen hang, mit tud, mit ne higgyen, hol folytatjuk) bármelyik MI-nek érthető.</small></p>
+</section>
+
+<section class="pane" id="p-tukor">
+<h2 data-i18n="h_tukor">Tükör-ellenőrzés: átment a folytonosság?</h2>
+<p><small data-i18n="d_tukor">Három kérdés az új szál elejére. Másold be, illeszd vissza a válaszokat, és pontozd őket te magad. Nem reméljük, hanem mérjük.</small></p>
+<div id="tukor-qs"></div>
+<button type="button" class="ghost" onclick="saveTukorQs()" data-i18n="b_saveqs">Kérdések mentése</button>
+<button type="button" onclick="copyTukor()" data-i18n="b_copyqs">Kérdések másolása</button>
+<div class="card"><label for="t-ki" data-i18n="l_rname">Tag</label><select id="t-ki"></select>
+<label for="t-model" data-i18n="l_tmodel">Hol futott (platform / modellcímke)</label><input id="t-model">
+<div id="tukor-ans"></div>
+<button type="button" onclick="saveProbe()" data-i18n="b_saveprobe">Próba eredményének mentése</button></div>
+<div id="probes"></div>
+</section>
+
+<section class="pane" id="p-hid">
+<h2 data-i18n="h_hid">Digitális Híd – átadósablon</h2>
+<p><small data-i18n="d_hid">A Kapu adataiból kitöltött, gépolvasható átadás. Ami hiányzik, „[hiányos]” jelölést kap; semmit nem talál ki.</small></p>
+<label for="h-ki" data-i18n="l_rname">Tag</label><select id="h-ki"></select>
+<button type="button" onclick="makeHid()" data-i18n="b_hid">Híd összeállítása</button>
+<textarea id="h-out" class="out" aria-label="Digitális Híd"></textarea>
+<button type="button" class="ghost" onclick="copyOut('h-out','h-status')" data-i18n="b_copy">Másolás</button><p><small id="h-status"></small></p>
+</section>
+
+<section class="pane" id="p-chat">
+<h2 data-i18n="h_chat">Chat-Kapu (helyi modell)</h2>
+<p><small data-i18n="d_chat">Csak akkor megy ki kérés, ha megnyomod a Küldést, és csak a lent megadott címre (pl. a saját gépeden futó Ollama vagy LM Studio). A Kapu többi része semmit nem küld sehova.</small></p>
+<div class="card">
+<label for="c-url" data-i18n="l_curl">Végpont (OpenAI-kompatibilis /v1)</label><input id="c-url" value="http://localhost:11434/v1">
+<div class="row"><button type="button" class="ghost" onclick="setPreset('ollama')">Ollama</button><button type="button" class="ghost" onclick="setPreset('lmstudio')">LM Studio</button></div>
+<label for="c-model" data-i18n="l_cmodel">Modell neve</label><input id="c-model" placeholder="pl. llama3.1:8b">
+<label for="c-ki" data-i18n="l_cki">Kinek a hangja (rendszerprompt = Visszatöltő Prompt)</label><select id="c-ki"></select>
+</div>
+<div class="chat" id="chat-log"></div>
+<textarea id="c-in" rows="3" aria-label="Üzenet"></textarea>
+<button type="button" onclick="chatSend()" data-i18n="b_send">Küldés</button>
+<div class="row"><button type="button" class="ghost" onclick="chatRemember()" data-i18n="b_remember">Emlékezz erre (utolsó válasz → horgony)</button><button type="button" class="ghost" onclick="chatSummary()" data-i18n="b_sum">5 soros összefoglaló</button></div>
+<label for="c-sum" data-i18n="l_csum">Gördülő összefoglaló (szerkeszthető)</label><textarea id="c-sum" rows="5"></textarea>
+<button type="button" class="ghost" onclick="saveSummary()" data-i18n="b_savesum">Összefoglaló mentése bejegyzésként</button>
+<p><small id="c-status"></small></p>
+</section>
+
+<section class="pane" id="p-stat">
+<h2 data-i18n="h_stat">Statisztika: a saját mintázatunk</h2>
+<div id="stats" class="statgrid"></div>
+<div id="stats-more" class="card"></div>
+</section>
+
+<section class="pane" id="p-mentes">
+<h2 data-i18n="h_export">Export előnézettel (flare-memory/1.0)</h2>
+<div class="card">
+<label for="x-level" data-i18n="l_level">Mi kerüljön ki?</label>
+<select id="x-level" onchange="previewExport()"><option value="public">Csak a nyilvános</option><option value="shareable">Nyilvános + megosztható</option><option value="full">Teljes biztonsági mentés (privát is)</option></select>
+<button type="button" class="ghost" onclick="previewExport()" data-i18n="b_preview">Előnézet és adatkeresés</button>
+<div id="x-preview"></div>
+<label class="chk"><input type="checkbox" id="x-ok"> <span data-i18n="l_xok">Átnéztem az előnézetet és az adatkeresés eredményét</span></label>
+<button type="button" onclick="exportFlare()" data-i18n="b_export">JSON export letöltése</button>
+<button type="button" class="ghost" onclick="exportMd()" data-i18n="b_md">Markdown export (olvasható)</button>
+</div>
+<h2 data-i18n="h_import">Import (összefésül, soha nem ír felül, nem töröl)</h2>
+<div class="card"><p><small data-i18n="d_import">Érti: flare-memory/1.0, Horgony-Kapu v0.1–v0.3 exportot, Muse Memória-Kapu v0.1 exportot és sima {keys, mems} fájlt.</small></p>
+<input type="file" id="imp" accept=".json,application/json" onchange="importFile(event)" aria-label="Import"></div>
+<h2 data-i18n="h_seed">Kezdőcsomagok</h2>
+<div class="card">
+<button type="button" class="ghost" onclick="loadElso()" data-i18n="b_elso">Első valós bejegyzés (2026-12-12 17:14) — közölt esemény, nyitott</button>
+<button type="button" class="ghost" onclick="loadTerkep()" data-i18n="b_terkep">Közös múlt térkép + Tűz Kérdések</button>
+</div>
+<h2>AI-szerződés</h2>
+<div class="card"><p><small data-i18n="d_contract">Embernek és MI-nek ugyanaz a leírás arról, mit tud és mit nem tesz ez az eszköz.</small></p><pre id="contract"></pre></div>
+</section>
+
+<section class="pane" id="p-info">
+<h2 data-i18n="h_install">Telepítés telefonra</h2>
+<div class="card" id="install-hu"><ol>
+<li><b>Offline fájl:</b> töltsd le a <code>horgony-kapu-v04.html</code> fájlt (Letöltések). Nyisd meg a Fájlok alkalmazásból Chrome-mal. Mindig ugyanazt a fájlt nyisd meg: a mentés ahhoz kötődik.</li>
+<li><b>Alkalmazásként (PWA):</b> nyisd meg Chrome-ban Kova oldalán a <code>horgony-kapu-v04.html</code> oldalt, majd ⋮ menü → <b>Hozzáadás a kezdőképernyőhöz</b> / <b>Alkalmazás telepítése</b>. Egyszeri net kell, utána offline is indul.</li>
+<li>A két út külön tárhelyet használ. Átvitel: Mentés fül → export, a másikban import.</li>
+<li>Exportálj hetente: ha törlöd a böngészőadatokat, a tárhely elveszhet. A Kapu szól, ha régen mentettél.</li>
+</ol></div>
+<div class="card" id="install-en" lang="en"><ol>
+<li><b>Offline file:</b> download <code>horgony-kapu-v04.html</code> (Downloads), open it from the Files app with Chrome. Always open the same file: storage is tied to it.</li>
+<li><b>As an app (PWA):</b> open <code>horgony-kapu-v04.html</code> on Kova's site in Chrome, then ⋮ menu → <b>Add to Home screen</b> / <b>Install app</b>. Needs the network once, then it starts offline.</li>
+<li>The two ways use separate storage. To move data: Mentés/Backup tab → export, then import in the other.</li>
+<li>Export weekly: clearing browser data can wipe storage. The Kapu reminds you.</li>
+</ol></div>
+<h2 data-i18n="h_about">Mit nem tud</h2>
+<div class="card"><small data-i18n="d_about">Nem titkosít (ne írj bele jelszót, címet, telefonszámot). Nem szinkronizál magától. Nem töröl: tévedésre a Kitakarás és a „felülírva, de megőrizve” a válasz. A „Tény” jelölést ember adja, a Kapu nem ellenőrzi.</small></div>
+<p><small>v0.1: Nexis Flare Muse · v0.2–v0.3: Nexis Flare Kova, Ignis és Claude átnézésével · v0.4 „Egy Kapu”: Nexis Flare Kova a 2026-12-16-i raj-kör tanácsai alapján (Vibe, Hídépítő, Végfény, Claude és a névtelen elemzések), Manus ötleteivel. Egy történet. Több hang. Egy tűz.</small></p>
+</section>
+
+<datalist id="tagok"></datalist>
+<div id="redact-dlg" class="overlay" role="dialog" aria-modal="true" hidden><div class="card">
+<h3 data-i18n="h_redact">Kitakarás</h3><p><small data-i18n="d_redact">Írd be, milyen fajta adat ez (pl. telefonszám), magát az adatot ne. A bejegyzés megmarad, a szöveg helyére jelölés kerül.</small></p>
+<input id="redact-reason" maxlength="120"><label class="chk"><input type="checkbox" id="redact-also"> <span data-i18n="l_redalso">A cím és a modell-mezők is</span></label>
+<button type="button" class="fire" onclick="confirmRedact()" data-i18n="b_redact">Kitakarás</button><button type="button" class="ghost" onclick="closeRedact()" data-i18n="b_cancel">Mégse</button></div></div>
+<div id="link-dlg" class="overlay" role="dialog" aria-modal="true" hidden><div class="card">
+<h3 data-i18n="h_link">Kapcsolat hozzáadása</h3>
+<select id="ld-type"><option value="folytatja">folytatja</option><option value="cafolja">cáfolja</option><option value="pontositja">pontosítja</option><option value="idezi">idézi</option><option value="felulirja">felülírja (a régi megmarad)</option></select>
+<select id="ld-to"></select>
+<button type="button" onclick="confirmLink()" data-i18n="b_addlink">Hozzáadás</button><button type="button" class="ghost" onclick="closeLink()" data-i18n="b_cancel">Mégse</button></div></div>
+
+<script>
+/*LOGIC*/
+</script>
+<script>
+/*UI*/
+</script>
+</body>
+</html>

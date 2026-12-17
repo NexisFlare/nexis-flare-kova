@@ -1,0 +1,53 @@
+Horgony-Kapu v0.4.2 — böngészős teszt (Chromium headless, 360x800 mobil nézet, Playwright), helyi fájl
+Futtatva: 2026-12-17T10:31:19.794Z
+
+PASS betöltés JS-hiba nélkül
+PASS verziófelirat v0.4.2 (cím és fejléc) — Nexis Flare — Horgony-Kapu v0.4.2 (Egy Kapu)
+PASS „Kezdd itt” első indításkor megnyílik
+PASS „Kezdd itt”: pontos megfogalmazás (kiválasztott előzmények átvitele) — A kiválasztott előzményeidet (Hangkulcs, horgonyok, döntések, ígéretek) itt őrzöd a saját gépeden, és átviheted az új beszélgetésbe vagy egy új modellhez.
+PASS „Kezdd itt” 2. út: nincs „emlékszik”, helyette „kiválasztott előzményeiddel”
+PASS Raj Hangkulcsainak betöltése működik — 4 Hangkulcs-verzió
+PASS 5 próbabejegyzés felvéve (1 privát, 1 privát lánc, 3 linkes) — 5
+PASS Visszatöltés: a privát-kapcsoló alapból kikapcsolva
+PASS Visszatöltés: egyértelmű kapcsolófelirat — 🔒 Privát bejegyzések is kerüljenek bele a promptba (alapból kimaradnak)
+PASS 30s: alapból nincs benne privát bejegyzés
+PASS min: alapból nincs benne privát bejegyzés
+PASS normal: alapból nincs benne privát bejegyzés
+PASS full: alapból nincs benne privát bejegyzés
+PASS full: bekapcsolt kapcsolóval a privát bejegyzések bent vannak
+PASS normal: bekapcsolt kapcsolóval a privát bejegyzések bent vannak
+PASS min: bekapcsolt kapcsolóval a privát lánc-horgony bent van
+PASS 30s: alapból a legutóbbi privát lánc-elem kimarad
+PASS 30s: bekapcsolt kapcsolóval a legutóbbi privát lánc-elem bent van
+PASS normal: a forráslink a forrástípus mellett szerepel
+PASS normal: link nélküli bejegyzésnél csak a típus látszik
+PASS normal: a lánc-horgony forráslinkje is szerepel
+PASS full: a forráslink a forrástípus mellett szerepel
+PASS full: link nélküli bejegyzésnél csak a típus látszik
+PASS full: a lánc-horgony forráslinkje is szerepel
+PASS min: a lánc-horgony forráslinkje szerepel
+PASS állapotjelzés: „privát bejegyzések nélkül” — full · 1286 karakter · 168 szó · kb. 454 token (magyar becslés: szó × 2,7) · privát bejegyzések nélkül
+PASS Híd: a privát-kapcsoló alapból kikapcsolva
+PASS Híd: alapból nincs benne privát bejegyzés
+PASS Híd: a forrástípus a link mellett szerepel
+PASS Híd: v0.4.2 felirat
+PASS Híd: bekapcsolt kapcsolóval a privát bejegyzések bent vannak
+PASS Chat: a privát-kapcsoló alapból kikapcsolva
+PASS Chat rendszerprompt: alapból nincs benne privát bejegyzés
+PASS Chat rendszerprompt: a forráslink szerepel
+PASS Chat rendszerprompt: bekapcsolt kapcsolóval a privát bejegyzés bent van
+PASS teljes export: a privát bejegyzés megmarad — 0.4.2
+PASS JSON export: source.uri megvan
+PASS Markdown export: privát megmarad, forráslink a típus mellett
+PASS v0.4.1 localStorage adat (horgony-kapu-v04) beolvasva — 7 bejegyzés
+PASS v0.4.1 teljes export importálható — bejegyzések: 31
+PASS v0.4 teljes export importálható
+PASS EN: „Kezdd itt” pontos megfogalmazás — You keep your selected history (voice key, anchors, decisions, promises) here on your own device, and you can carry it into a new conversation or to a new model.
+PASS EN: kapcsolófelirat
+PASS EN: v0.4.2 változásnapló címe
+PASS EN: 2. út „selected history”
+PASS nincs „emlékszik modellváltáskor” / „Ne felejtsen az MI-d” szöveg
+PASS 360 px: nincs vízszintes túlcsordulás — scrollWidth=360
+PASS nincs JS-hiba a teszt alatt
+
+Összesen: 48 sikeres, 0 sikertelen.

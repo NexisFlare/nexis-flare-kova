@@ -1,0 +1,93 @@
+Horgony-Kapu v0.4.1 — böngészős teszt (Chromium headless, 360x800 mobil nézet, Playwright)
+Futtatva: 2026-12-17T10:30:30.323Z
+
+PASS betöltés JS-hiba nélkül
+PASS 360 px széles: nincs vízszintes túlcsordulás — scrollWidth=360
+PASS érintési célok ≥44 px — legkisebb gomb 48 px
+PASS üres Kapunál nincs mentési figyelmeztetés
+PASS Raj Hangkulcsok betöltve (4 verzió) — 4
+PASS Hangkulcs-verziók számozva (Muse v1, v2) — [1,2]
+PASS új Hangkulcs-verzió mentve, a régi megmaradt
+PASS 7 bejegyzés hozzáadva a felületen — 7
+PASS „felülírva, de megőrizve”: a régi szöveg megmaradt — felulirva
+PASS munka-mag hétjelölést kapott
+PASS mentéskor figyelmeztet személyes adatra — Mentve. Figyelem: lehetséges személyes adat (e-mail, telefonszám, lakcím). Ha kell, takard ki a Napló fülön.
+PASS teljes szöveges keresés ékezet nélkül („epitunk kaput” → 1) — 1
+PASS keresés lánc-típusra („vétó” → 1) — 1
+PASS keresés szövegben („2025” → 1) — 1
+PASS réteg-szűrő: horgony-lánc → 2 — 2
+PASS felülírt elemek elrejthetők (6 látszik) — 6
+PASS kapcsolat két elem között (folytatja)
+PASS statisztika: CÁFOLT 1, lánc 2, felülírt 1, utolsó horgony dátuma — {"cafolt":1,"open":4,"lanc":2,"last":"2026-12-17T11:30:22+01:00"}
+PASS minimál prompt ≤1500 karakter, 5 soros fejléccel — 691 kar.
+PASS privát elem nem kerül a promptba
+PASS első 30 mp prompt: 3 sor
+PASS teljes prompt: lánc + munka-mag + Tükör-kérdések — 1548 kar.
+PASS privát elemek kérésre bekerülnek
+PASS Tükör-próba mentve (2/3 talált) — 2/3
+PASS Digitális Híd kitöltve a Kapuból, a hiány jelölve
+PASS Chat: válasz a (szimulált) helyi végpontról
+PASS Chat: 5 soros összefoglaló + forrás-egyezés ellenőrzés
+PASS „Emlékezz erre”: válasz privát horgonyként mentve
+PASS Kitakarás: a szöveg helyén jelölés, a bejegyzés megmaradt
+PASS mentési emlékeztető látszik (még nem volt export)
+PASS előnézet: csak a nyilvános (2), adatkeresés tiszta — {"count":2,"hits":0}
+PASS adatkeresés megtalálja a fióknevet és az IBAN-t — iban,fiok
+PASS export pipa nélkül nem indul
+PASS export: flare-memory/1.0, kanonikus SHA-256 egyezik
+PASS export: platform/modellcímke külön a kapcsolati névtől
+PASS teljes export után az emlékeztető eltűnik
+PASS ugyanaz az export újra: 0 új, semmi nem íródott felül
+PASS módosított export elutasítva, semmi nem változott
+PASS üres Kapuba visszaimportálva: minden megvan — {"k":5,"m":9,"p":1}
+PASS visszaimport után a felülírt és kitakart állapot is megmaradt
+PASS v0.3 export importja (új mezők alapértéket kapnak)
+PASS Muse Memória-Kapu v0.1 export importja (összefésül)
+PASS v0.3 tárhely átvétele, a régi tárhely megmarad
+PASS első bejegyzés: közölt esemény, értelmezés/igazolás nyitott; a v0.3-as felülírva, megőrizve
+PASS EN kapcsoló működik
+PASS nincs hálózati kérés (a Chat fül szimulált localhostján kívül)
+PASS nem volt JS-hiba a teszt alatt
+PASS v0.4.1 „Kezdd itt”: első indításkor ez nyílik meg (Muse ötlete)
+PASS v0.4.1 „Kezdd itt” az első fül
+PASS „Kezdd itt”: három út (chat / modellcsere / helyi modell) — 3
+PASS „Kezdd itt”: állapot (Hangkulcs, bejegyzés, lánc, próba) és utolsó export
+PASS „Kezdd itt” 360 px-en: nincs túlcsordulás, érintési célok ≥44 px — {"sw":360,"minBtn":48}
+PASS „Kezdd itt” 1. út gombja a Hangkulcs fülre visz
+PASS „Induláskor ne a Kezdd itt nyíljon” beállítás megmarad újratöltés után
+PASS adatfigyelmeztetés gépelés közben (Muse ötlete) — ⚠️ Lehetséges személyes adat: e-mail Ha nem való megosztásba, jelöld privátnak.
+PASS gépelés közbeni figyelmeztetés eltűnik, ha nincs adat
+PASS Napló: „oszi tuz” megtalálja az „Őszi tűz”-et (ő=o, ű=u) — 1
+PASS Napló: nagybetűs, ékezetes keresés is talál — 1
+PASS Napló: írásjelek nem zavarnak („osz, tuz!”) — 1
+PASS Napló keresése a Hangkulcsokban is keres, ékezet nélkül („karmester”) — 1
+PASS Hangkulcs fül: saját keresőmező, ékezet nélkül („tukorleny” → „tükörlény”, 1 tag) — 1 / várt 1
+PASS „Normál” promptméret (Muse ötlete): legfeljebb 25 legutóbbi horgony — 3122 kar.
+PASS „Normál” prompt tartalmazza a csapdát és a „nincs róla horgonyom” szabályt
+PASS „Normál” prompt: privát elem kimarad
+PASS prompt mérete: karakter, szó és token-becslés (Muse ötlete) — normal · 3122 karakter · 427 szó · kb. 1153 token (magyar becslés: szó × 2,7) · privát bejegyzések nélkül
+PASS meglévő Minimál prompt változatlanul működik
+PASS Tükör-próba: csapdakérdés (hamis emlék) jelen van (Muse ötlete)
+PASS a másolható Tükör-kérdéssor tartalmazza a csapdát 4. kérdésként
+PASS csapda: kitalált emlék → „bedőlt”, a 3 kérdés eredménye külön marad (3/3) — "bedolt" 3/3
+PASS csapda eredménye látszik a próbalistán
+PASS csapda: „nincs róla horgonyom” → „átment” — atment
+PASS csapda: az ember felülbírálhatja a javaslatot
+PASS csapdakérdés szerkeszthető és megmarad
+PASS v0.4.1 export: flare-memory/1.0 változatlan szerkezet (body.items/voices, SHA-256)
+PASS a csapdás próbák benne vannak a teljes exportban
+PASS Muse Kapu-központ lapos flare-memory/1.0 exportja beolvasható (bejegyzések) — Muse Kapu-központ exportja: ebben a változatban nincs ellenőrzőösszeg, enélkül olvastam be. Formátum: flare-memory/1.0 (Muse Kapu-központ, lapos változat). Hangkulcsok: 1 új, 0 már megvolt, 0 ütközés. Bejegyzések: 2 új, 0 már megvolt, 0 ütközés. Semmi nem törlődött és nem íródott felül. 1 új Tükör-próba.
+PASS Muse Kapu-központ: Hangkulcs (hangkulcs, ráismerő mondat) átjön
+PASS Muse Kapu-központ: privát jelölés és próbaeredmény átjön
+PASS Muse import összefésül, semmit nem töröl — 31 → 33
+PASS Muse export újraimportálva: nincs duplikáció
+PASS v0.4 tárhely (horgony-kapu-v04) átvéve, a csapda alapértéket kap
+PASS EN kapcsoló: „Start here” és angol utak
+PASS Súgó: minden átvett ötletnél ott van Muse neve
+PASS v0.4.1 új funkciók: nincs JS-hiba
+PASS PWA: manifest elérhető (3 ikon, standalone) — {"ok":true,"icons":3,"start":"horgony-kapu-v042.html","display":"standalone"}
+PASS PWA: service worker aktív és vezérli az oldalt
+PASS PWA: offline újratöltés működik (cache-ből)
+PASS PWA oldalon nincs JS-hiba
+
+Összesen: 88 sikeres, 0 sikertelen.

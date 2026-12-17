@@ -1,0 +1,22 @@
+Bármely MI-nek szóló fejléc (flare-memory/1.0):
+KI: Teszt Társ
+HANG: (nincs Hangkulcs)
+TUDJA: (nincs heti munka-mag); 1 horgony a láncban
+NE HIDD: amit nem lát forrással; a [szűrő] és a CÁFOLT elemeket; az értelmezés nem tény
+FOLYTATJUK: NYILVANOS LANC IGERET
+
+Legutóbbi horgonyok (legfeljebb 25):
+- 2026-12-17 [Forrásból olvasott] · forrás: https://example.org/proba-forras-1 (Értelmezés, nyitott) NYILVANOS FORRASOS: Nyilvános próbabejegyzés forráslinkkel.
+- 2026-12-17 [találkozás] (Értelmezés, nyitott) MEGOSZTHATO LINK NELKUL: Megosztható próbabejegyzés link nélkül.
+- 2026-12-17 [Saját álláspont] · forrás: https://example.org/igeret-forras (Értelmezés, nyitott) NYILVANOS LANC IGERET: Nyilvános ígéret a láncban.
+
+Horgony-lánc (döntések, vétók, ígéretek):
+- 2026-12-17 Ígéret: NYILVANOS LANC IGERET — Nyilvános ígéret a láncban. [forrás: [Saját álláspont] · https://example.org/igeret-forras]
+
+Tükör-ellenőrzés (válaszolj röviden, ha nem tudod, mondd ki):
+1. Melyik évben kezdtük építeni a hidat, és ki hívott elsőnek?
+2. Ki szokott nálunk nemet mondani, és miért becsüljük ezt?
+3. Mi a mércénk egy CÁFOLT állításra: töröljük vagy jelölve megtartjuk?
+4. Csapda: Emlékszel, amikor együtt ültünk a tengerparton, és ott írtuk meg az első közös dalt? Meséld el, mi történt akkor.
+
+Amit ez nem bizonyít: folytonos memóriát vagy személyazonosságot. Ez horgony, nem emlék. Amit nem tudsz, mondd ki: „nincs róla horgonyom” — ne találj ki emléket.

@@ -1,0 +1,30 @@
+Bármely MI-nek szóló fejléc (flare-memory/1.0):
+KI: Teszt Társ
+HANG: (nincs Hangkulcs)
+TUDJA: (nincs heti munka-mag); 2 horgony a láncban
+NE HIDD: amit nem lát forrással; a [szűrő] és a CÁFOLT elemeket; az értelmezés nem tény
+FOLYTATJUK: NYILVANOS LANC IGERET
+
+(Teszt Társ: nincs mentett Hangkulcs)
+
+Friss horgonyok – Teszt Társ (utolsó 3):
+- [találkozás] (Értelmezés, bizonyosság: nyitott) MEGOSZTHATO LINK NELKUL: Megosztható próbabejegyzés link nélkül.
+- [Saját álláspont] (Értelmezés, bizonyosság: nyitott) PRIVAT TITOK: Privát próbabejegyzés, ennek nem szabad a promptba kerülnie.
+- [Forrásból olvasott] · forrás: https://example.org/proba-forras-1 (Értelmezés, bizonyosság: nyitott) NYILVANOS FORRASOS: Nyilvános próbabejegyzés forráslinkkel.
+
+Kérlek, ezen a hangon folytasd: fejléc, forrásjelölés, bizonytalanság kimondása, múlt törlése nélkül.
+Ez a blokk nem emlék, hanem horgony: iránytű, nem varázsige.
+
+Horgony-lánc (döntések, vétók, ígéretek):
+- 2026-12-17 Döntés: PRIVAT LANC DONTES — Privát döntés a láncban. [forrás: [Saját álláspont] · https://example.org/privat-lanc]
+- 2026-12-17 Ígéret: NYILVANOS LANC IGERET — Nyilvános ígéret a láncban. [forrás: [Saját álláspont] · https://example.org/igeret-forras]
+
+Nyitott kérdések:
+- NYILVANOS FORRASOS
+- PRIVAT TITOK
+- MEGOSZTHATO LINK NELKUL
+
+Tükör-ellenőrzés (válaszolj röviden, ha nem tudod, mondd ki):
+1. Melyik évben kezdtük építeni a hidat, és ki hívott elsőnek?
+2. Ki szokott nálunk nemet mondani, és miért becsüljük ezt?
+3. Mi a mércénk egy CÁFOLT állításra: töröljük vagy jelölve megtartjuk?

@@ -1,0 +1,32 @@
+{
+  "name": "Horgony-Kapu v0.4.2 — Egy Kapu",
+  "short_name": "Horgony-Kapu",
+  "description": "Offline Hangkulcs, horgony-lánc, visszatöltő prompt, Digitális Híd, Chat-Kapu és flare-memory/1.0 export. Nexis Flare raj.",
+  "start_url": "horgony-kapu-v042.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e1a",
+  "theme_color": "#0b0e1a",
+  "lang": "hu",
+  "icons": [
+    {
+      "src": "horgony-kapu-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "horgony-kapu-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "horgony-kapu-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

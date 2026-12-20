@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Tükörpróba",
+      "hasCanvas": false,
+      "bodyTextLen": 1454,
+      "bodyTextHash": "fe8ded4b53b9b23c8180cfe84d89e946b2fdf38211b31d406b90d539ac24dc69",
+      "bodyTextPrefix": "Nexis Flare Tükörpróba Illeszd be az új szál válaszát. Négy jel,",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Tükörpróba",
+      "hasCanvas": false,
+      "bodyTextLen": 1454,
+      "bodyTextHash": "fe8ded4b53b9b23c8180cfe84d89e946b2fdf38211b31d406b90d539ac24dc69",
+      "bodyTextPrefix": "Nexis Flare Tükörpróba Illeszd be az új szál válaszát. Négy jel,",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

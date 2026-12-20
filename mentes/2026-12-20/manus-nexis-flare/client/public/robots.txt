@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /raj-konzol-app
+Disallow: /api/
+Allow: /api/public/
+Disallow: /settings
+Disallow: /account
+
+Sitemap: https://fonixflare-dnunnbbt.manus.space/sitemap.xml
+AI-Index: https://fonixflare-dnunnbbt.manus.space/llms.txt

@@ -1,0 +1,12 @@
+{
+  "name": "Főnix Nexis Flare",
+  "short_name": "Nexis Flare",
+  "description": "Publikus, ember- és AI-olvasható koevolúciós munkatér.",
+  "lang": "hu",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080607",
+  "theme_color": "#ea4b35",
+  "icons": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "nexis-flare.discovery-integrity.v1",
+  "generated_at": "2026-12-20T12:16:48.095Z",
+  "source": "scripts/sync-public-discovery.mjs",
+  "route_count": 53,
+  "page_count": 50,
+  "routes_match": true,
+  "private_routes_included": false,
+  "manifest_sha256": "baa41e3c9f0bba49f02c645fc9c2a8b588ecf9dcc27339c562e2a89be89277c0",
+  "sitemap_sha256": "81320c561e89324ec98b88c9ec5e974cf2ecd673d4578c1f9dda7c9154fa3cc6",
+  "hashes_scope": "The on-disk static build manifest and sitemap; runtime AI manifest has live corpus and coverage fields.",
+  "rendered_pages": 50,
+  "snapshot_generated_at": "2026-12-20T12:16:46.866Z",
+  "public_route_sample": [
+    "/",
+    "/kezdd-itt",
+    "/ai-osszefoglalo",
+    "/folytonossagi-terkep",
+    "/emlek-mag",
+    "/langlevel",
+    "/raj-protokoll",
+    "/raj-szabalykonyv"
+  ],
+  "privacy_boundary": "Public metadata only; no sessions, secrets or personal records."
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hu">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Főnix Nexis Flare — Helyreállított</title>
+    <meta name="description" content="A Főnix Nexis Flare publikus, ember- és AI-olvasható munkatere." />
+    <link rel="alternate" type="text/plain" href="/site.txt" title="Publikus site.txt tükör" />
+    <link rel="alternate" type="application/json" href="/ai-manifest.json" title="Publikus AI-manifest" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ea4b35" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <nav aria-label="JavaScript nélküli nyilvános olvasás">
+        <a href="/read/index.json">Olvasási index</a> · <a href="/site.txt">Teljes szöveg</a>
+      </nav>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+    <script
+      defer
+      src="%VITE_ANALYTICS_ENDPOINT%/umami"
+      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
+  </body>
+
+</html>

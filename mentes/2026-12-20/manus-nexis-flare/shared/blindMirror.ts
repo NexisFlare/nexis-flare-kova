@@ -1,0 +1,8 @@
+export type AccessModeId = "full-browser" | "text-only" | "ai-gate" | "llms-json";
+export type AccessMode = { id: AccessModeId; label: string; receives: string[]; doesNotReceive: string[]; testPath: string; principle: string };
+export const BLIND_MIRROR_MODES: AccessMode[] = [
+  { id: "full-browser", label: "Teljes böngésző", receives: ["interaktív React-felület", "gombok és helyi munkafolyamatok", "publikus HTML és navigáció"], doesNotReceive: ["hitelesítés mögötti személyes adatok", "automatikus modellkapcsolat"], testPath: "/", principle: "A teljes felület nem kap több publikus tényt, csak gazdagabb interfészt." },
+  { id: "text-only", label: "Szöveges olvasó", receives: ["JS nélküli publikus kapu", "Markdown útmutató", "sitemap és publikus útvonalak"], doesNotReceive: ["kliensoldali interakciók", "helyi állapot automatikus megőrzése", "védett írási és törlési műveletek"], testPath: "/llms.txt", principle: "A navigáció és a kanonikus publikus tartalom JavaScript nélkül is olvasható." },
+  { id: "ai-gate", label: "AI-kapu", receives: ["fejezetelt Markdown corpus", "strukturált manifest", "Raj-műhely szerződés"], doesNotReceive: ["védett írási és törlési műveletek", "privát munkatér-adatok"], testPath: "/ai/manifest.json", principle: "A gépi réteg ugyanazt a publikus valóságot strukturáltan adja vissza." },
+  { id: "llms-json", label: "llms.txt + JSON", receives: ["route-térkép", "corpus-verzió", "eredet- és biztonsági határok"], doesNotReceive: ["emberi vagy AI belső állapotának bizonyítéka", "hitelesítés nélküli szerkesztési jog"], testPath: "/api/public/index.json", principle: "Az olvashatóság nem jelent automatikus írási jogosultságot." },
+];

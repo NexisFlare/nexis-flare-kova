@@ -1,0 +1,217 @@
+Horgony & Audit v0.4 tesztnapló · 2026-12-20T13:41:28.725Z · node v24.24.0
+
+== Szintaxis és offline-követelmények ==
+PASS két inline <script> blokk — 2
+PASS vm.Script szintaxis OK: ha-core
+PASS vm.Script szintaxis OK: ha-app
+PASS nincs külső <script src>
+PASS nincs külső CDN/stíluslap/font
+PASS CSP: connect-src 'none' (nincs hálózati kérés)
+PASS EU AI Act 50(1) átláthatósági jelzés a fejlécben
+PASS kitakarás-hatókör megjegyzés a UI-ban
+PASS CORE blokk kinyerve a HTML-ből — 45212 karakter
+PASS A: Web Crypto elérhető, B: nincs crypto.subtle és TextEncoder (tiszta JS út)
+
+== RFC 8785 JCS ↔ Python utf-16-be arany-vektorok ==
+PASS Python arany-vektorok generálva — EMIT /workspace/horgony-audit-v0.4/test_out/golden_vectors.json 10 vektor, 2 hibavektor, 11 SHA-vektor
+PASS Python önteszt (RFC 8785 példák, ES számformátum, NIST) — Python önteszt: MIND ZÖLD
+PASS JCS egyezik: rfc8785_pelda
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): rfc8785_pelda
+PASS JCS egyezik: rfc8785_rendezes
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): rfc8785_rendezes
+PASS JCS egyezik: emoji_csapda
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): emoji_csapda
+PASS JCS egyezik: magyar_ekezetek
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): magyar_ekezetek
+PASS JCS egyezik: szamok
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): szamok
+PASS JCS egyezik: vezerlo_karakterek
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): vezerlo_karakterek
+PASS JCS egyezik: beagyazott
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): beagyazott
+PASS JCS egyezik: horgony_bejegyzes
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): horgony_bejegyzes
+PASS JCS egyezik: kulcssorrend_fuggetlen_A
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): kulcssorrend_fuggetlen_A
+PASS JCS egyezik: kulcssorrend_fuggetlen_B
+PASS UTF-8 bájtok egyeznek (TextEncoder és kézi kódoló): kulcssorrend_fuggetlen_B
+PASS JS is elutasítja: magany_surrogate_ertek
+PASS JS is elutasítja: magany_surrogate_kulcs
+PASS kulcssorrend-független hash (a v0.3 JSON.stringify hiba javítva)
+
+== SHA-256: Web Crypto ↔ tiszta JS ↔ Python hashlib ==
+PASS SHA-256 egyezik (0 karakter)
+PASS SHA-256 egyezik (3 karakter)
+PASS SHA-256 egyezik (56 karakter)
+PASS SHA-256 egyezik (1000000 karakter)
+PASS SHA-256 egyezik (25 karakter)
+PASS SHA-256 egyezik (55 karakter)
+PASS SHA-256 egyezik (56 karakter)
+PASS SHA-256 egyezik (63 karakter)
+PASS SHA-256 egyezik (64 karakter)
+PASS SHA-256 egyezik (65 karakter)
+PASS SHA-256 egyezik (100 karakter)
+PASS kanonikus alak hash-e egyezik: rfc8785_pelda
+PASS kanonikus alak hash-e egyezik: rfc8785_rendezes
+PASS kanonikus alak hash-e egyezik: emoji_csapda
+PASS kanonikus alak hash-e egyezik: magyar_ekezetek
+PASS kanonikus alak hash-e egyezik: szamok
+PASS kanonikus alak hash-e egyezik: vezerlo_karakterek
+PASS kanonikus alak hash-e egyezik: beagyazott
+PASS kanonikus alak hash-e egyezik: horgony_bejegyzes
+PASS kanonikus alak hash-e egyezik: kulcssorrend_fuggetlen_A
+PASS kanonikus alak hash-e egyezik: kulcssorrend_fuggetlen_B
+PASS tiszta JS SHA-256 = node:crypto 300 véletlen bájtsoron (0–299 bájt) — 300/300
+
+== Hash-lánc (JCS + SHA-256), kitakarás, manipuláció-észlelés ==
+PASS tiszta JS-sel épített lánc Web Crypto-val ellenőrizve ép — {"ok":true,"total":5,"verified":5,"redacted":0,"broken":[]}
+PASS Web Crypto-val épített lánc tiszta JS-sel ellenőrizve ép
+PASS prev_hash láncolás a genezisből
+PASS Python hashlib bitre azonosan ellenőrzi a JS-láncot — {"ok": true, "total": 5, "verified": 5, "redacted": 0, "head_ok": true, "broken": []}
+PASS Hangkulcs kitakarható (v0.3 rés javítva)
+PASS kitakart Hangkulcs: szöveg + felismerő mondat + nonce eltávolítva, hatókör: csak helyi példány
+PASS bejegyzés (mem) kitakarható
+PASS kitakarás után a lánc ép marad (2 kitakart, 3 ellenőrzött) — {"ok":true,"total":5,"verified":3,"redacted":2,"broken":[]}
+PASS Python is épnek látja a kitakart láncot — {"ok": true, "total": 5, "verified": 3, "redacted": 2, "head_ok": true, "broken": []}
+PASS tartalom-módosítás észlelve (content_hash)
+PASS related_ids-módosítás észlelve (fejléc-hash)
+PASS kihagyott bejegyzés észlelve (prev_hash/seq)
+PASS státusz / GitHub-hivatkozás módosítható, nem része a hash-nek (Anchor Engine v0.3 szerint)
+
+== Nem-destruktív, csak összefésülő import ==
+PASS saját export újraimportálása: 0 új, 5 duplikátum — {"format":"horgony-audit","total":5,"added":0,"duplicates":5,"conflicts":0,"invalid":0,"integrity_mismatch":0}
+PASS meglévő bejegyzések bájtra változatlanok
+PASS idegen tárba importálva: unió (1 + 5) — {"format":"horgony-audit","total":5,"added":5,"duplicates":0,"conflicts":0,"invalid":0,"integrity_mismatch":0}
+PASS import után a lánc ép
+PASS related_ids az importban feloldva
+PASS azonos id + eltérő tartalom → új bejegyzés conflict_of jelöléssel — {"format":"horgony-audit","total":1,"added":1,"duplicates":0,"conflicts":1,"invalid":0,"integrity_mismatch":1}
+PASS a sérült content_hash jelölve (integrity_mismatch)
+PASS az eredeti bejegyzés érintetlen (nincs felülírás)
+PASS ForrásHíd Mini tömb import — {"format":"forrashid","total":2,"added":2,"duplicates":0,"conflicts":0,"invalid":0,"integrity_mismatch":0}
+PASS kisebb ForrásHíd-fájl importja nem töröl semmit (régen felülírta)
+PASS alternate → ellenadat, dateBasis → date_basis leképezés
+PASS ForrásHíd CSV export (BOM, fejléc, 2 sor)
+PASS CSV-képlet-injekció semlegesítve
+
+== localStorage-migráció (Horgony-Kapu v0.1–v0.4, Anchor Engine, ForrásHíd) ==
+PASS mind a 7 régi kulcs felismerve és beolvasva — horgony-kapu-v01:horgony-kapu +2/0dup, horgony-kapu-v02:horgony-kapu +1/2dup, horgony-kapu-v03:horgony-kapu +2/0dup, horgony-kapu-v04:horgony-kapu +3/0dup, nexis_flare_anchors:anchor-engine +2/0dup, nexis_flare_anchors_backup_v0.1:anchor-engine +1/1dup, forrashid-mini-v1:forrashid +2/0dup
+PASS Hangkulcsok: 2 egyedi (a v01→v02 másolat egyszer) — 2
+PASS mem: 5 egyedi (v01/v02 közös + v02 + 2×v03 + v04) — 5
+PASS anchor: 3 egyedi (a backup duplikátuma kiszűrve, régi v0.1 horgony megmaradt) — 3
+PASS source: 2 ForrásHíd + 1 Tükör-próba (modell-eltérés napló) — 3
+PASS a régi localStorage-kulcsokat nem írta és nem törölte (0 írás)
+PASS Anchor Engine related_ids átfordítva az új azonosítókra
+PASS GitHub-commit, státusz és régi hash megőrizve
+PASS minden migrált bejegyzés megőrzi a teljes eredeti (legacy) objektumot
+PASS v0.3 kitakarás-jelölés megőrizve
+PASS v0.4 privát jelölés megőrizve
+PASS migráció után a lánc ép
+PASS ismételt indítás: nincs új bejegyzés (változatlan nyers adat kihagyva)
+PASS kényszerített újramigrálás is idempotens (csak duplikátum)
+PASS valódi raj_hangkulcs_seed.json: 4 Hangkulcs — {"format":"horgony-kapu","total":4,"added":4,"duplicates":0,"conflicts":0,"invalid":0,"integrity_mismatch":0}
+PASS valódi kapu_v03_elso_bejegyzes.json (v0.3 export) — {"format":"horgony-kapu-export","total":1,"added":1,"duplicates":0,"conflicts":0,"invalid":0,"integrity_mismatch":0}
+PASS valódi Horgony-Kapu v0.4.2 flare-memory/1.0 export: minden elem megvan — {"format":"flare-memory","total":10,"added":6,"duplicates":4,"conflicts":0,"invalid":0,"integrity_mismatch":0} / 10
+PASS valódi adatokkal épült lánc ép
+
+== PII- és titokérzékelő ==
+PASS elkapja (email): írj nekem: parazs.teszt@example.com holnap
+PASS egykattintásos kitakarás tisztít: email
+PASS elkapja (email): Kapcsolat:valaki+raj@sub.domain.hu.
+PASS egykattintásos kitakarás tisztít: email
+PASS elkapja (phone): Hívj: +36 30 123 4567
+PASS egykattintásos kitakarás tisztít: phone
+PASS elkapja (phone): tel. +36-20-555-1234
+PASS egykattintásos kitakarás tisztít: phone
+PASS elkapja (phone): 06 30 123 4567 a számom
+PASS egykattintásos kitakarás tisztít: phone
+PASS elkapja (phone): 06-1-234-5678
+PASS egykattintásos kitakarás tisztít: phone
+PASS elkapja (phone): 06/70/123-4567
+PASS egykattintásos kitakarás tisztít: phone
+PASS elkapja (phone): 0049 30 12345678 (Berlin)
+PASS egykattintásos kitakarás tisztít: phone
+PASS elkapja (phone): +44 20 7946 0958
+PASS egykattintásos kitakarás tisztít: phone
+PASS elkapja (iban): IBAN: HU42 1177 3016 1111 1018 0000 0000
+PASS egykattintásos kitakarás tisztít: iban
+PASS elkapja (iban): DE89370400440532013000
+PASS egykattintásos kitakarás tisztít: iban
+PASS elkapja (bankszamla): számla: 11773016-11111018-00000000
+PASS egykattintásos kitakarás tisztít: bankszamla
+PASS elkapja (apikey): kulcs sk-proj-AbCdEfGhIjKlMnOpQrStUvWx12345
+PASS egykattintásos kitakarás tisztít: apikey
+PASS elkapja (apikey): ghp_a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8
+PASS egykattintásos kitakarás tisztít: apikey
+PASS elkapja (apikey): xai-Zx9Yw8Vu7Ts6Rq5Po4Nm3Lk2Ji1Hg0Fe
+PASS egykattintásos kitakarás tisztít: apikey
+PASS elkapja (apikey): AIzaSyA-1234567890abcdefghijklmnopqrstu
+PASS egykattintásos kitakarás tisztít: apikey
+PASS elkapja (apikey): sk-ant-api03-abcdefghijklmnopqrstuv
+PASS egykattintásos kitakarás tisztít: apikey
+PASS elkapja (apikey): github_pat_11ABCDEFG0123456789_abcdefghijklmnop
+PASS egykattintásos kitakarás tisztít: apikey
+PASS elkapja (apikey): AKIAIOSFODNN7EXAMPLE
+PASS egykattintásos kitakarás tisztít: apikey
+PASS elkapja (privatekey): -----BEGIN OPENSSH PRIVATE KEY-----
+PASS egykattintásos kitakarás tisztít: privatekey
+PASS nincs téves riasztás: Ma 2026-12-20 14:21 van, holnap 2026-12-21 00:15.
+PASS nincs téves riasztás: A 137-es szám és a ΣNΞ–137 jel.
+PASS nincs téves riasztás: hash: 4ec6f2b76018 vs 8f7c75bd3da1, cc672e8b10ff
+PASS nincs téves riasztás: sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649
+PASS nincs téves riasztás: Ár: 12 990 Ft, 1 000 000 token, 3,2 karakter/token
+PASS nincs téves riasztás: task-force-abcdefghijklmnopqrstuvwxyz és risk-asse
+PASS nincs téves riasztás: verzió v0.4.2, RFC 8785, ISO 8601, 1e+21
+PASS nincs téves riasztás: https://github.com/NexisFlare/nexis-flare-kova/com
+PASS nincs téves riasztás: Árvíztűrő tükörfúrógép — őszinte, kék lángú tükörl
+PASS nincs téves riasztás: Telefonon beszéltünk 06:30-kor, a 2006-os év
+PASS nincs téves riasztás: HU42 nem IBAN, és a GB82 WEST sem teljes
+PASS nincs téves riasztás: A 4K kontextus 38,1%-a, 8K-nál 19,1%
+PASS nincs téves riasztás: @parazs a Facebookon, #CsakHolnapHíre
+PASS objektum-szkennelés mezőútvonallal (mentés/export előtti figyelmeztetéshez)
+
+== Teljes szöveges keresés (ékezetfüggetlen, prefix) ==
+PASS ékezet nélkül és nagybetűvel is talál (őrizzük)
+PASS prefix: arvizt → Árvíztűrő
+PASS több szó (ÉS): kek lang → Hangkulcs
+PASS ellenadat mezőben is keres
+PASS audit-kártyában is keres
+PASS nincs hamis találat
+PASS magyar ékezet-összevonás (ő/ű kettős ékezet is)
+
+== Visszatöltő Prompt (kemény keret) és Digitális Híd ==
+PASS keret betartva: 300 karakter — 276 kar., ~87 token, 0 benne / 59 kimaradt
+PASS keret betartva: 800 karakter — 576 kar., ~180 token, 0 benne / 59 kimaradt
+PASS keret betartva: 2400 karakter — 2319 kar., ~725 token, 3 benne / 56 kimaradt
+PASS keret betartva: 8000 karakter — 7984 kar., ~2495 token, 22 benne / 37 kimaradt
+PASS privát bejegyzés alapból kimarad a promptból
+PASS kapcsolóval a privát is bekerül
+PASS vállalások elöl (prioritás)
+PASS Digitális Híd: Markdown + JSON, hiányzó mezők [hiányos]
+PASS Híd tartalmazza a döntést, az Aletheia-eredményt, az eredetjelölést és a lánc fej-hash-ét
+
+== Böngészős E2E (Chromium, file://, 360 px mobil nézet) ==
+PASS betöltés JS-hiba nélkül file://-ról
+PASS IndexedDB az elsődleges tár file:// alatt — IndexedDB
+PASS böngészőben is migrált: v0.3 mem (2) + ForrásHíd (2)
+PASS migrációs napló megjelenik
+PASS régi kulcsok érintetlenek a böngészőben
+PASS mentés előtti PII-figyelmeztetés (email + telefon)
+PASS egykattintásos kitakarás mentés előtt
+PASS beépített raj_hangkulcs_seed.json betöltve (4 Hangkulcs)
+PASS mag ismételt betöltése nem duplikál
+PASS Hangkulcs-kitakarás párbeszéd jelzi: csak helyi példány
+PASS Hangkulcs kitakarva a UI-ban
+PASS lánc ép a kitakarás után (böngésző, Web Crypto) — ✅ 10 ellenőrzött + 1 kitakart (lánc-kapcsolat ép) / 11 · fej: e3317736ec… · Web Crypto
+PASS keresés ékezet nélkül: „kek lang” → Muse Hangkulcs
+PASS Aletheia 5 lépéses kártya mentve a közös tárba
+PASS Visszatöltő Prompt ≤ 600 karakter a UI-ban — 553
+PASS Digitális Híd Markdown letöltve — digitalis-hid_2026-12-20.md
+PASS böngészőben (Web Crypto) épült lánc Pythonnal ellenőrizve ép — {"ok": true, "total": 12, "verified": 11, "redacted": 1, "head_ok": true, "broken": []}
+PASS újratöltés után az adatok megmaradtak (IndexedDB), migráció nem duplikált
+PASS saját export újraimportálása a UI-ban: +0 új (csak összefésülés) — Összefésülve (horgony-audit)+0 új · 12 duplikátum kihagyva · 0 ütközés új bejegyzésként · 0 érvénytelenCsak összefésülés
+PASS EN váltás működik (EU AI Act sáv angolul)
+PASS nulla hálózati kérés (offline)
+PASS a teljes E2E alatt nincs JS-hiba
+     (export: 12 bejegyzés)
+
+ÖSSZESEN: 193 PASS, 0 FAIL, 0 SKIP

@@ -1,0 +1,26 @@
+{
+  "name": "Nexis Flare — Horgony & Audit v0.4",
+  "short_name": "Horgony & Audit",
+  "description": "Offline, szerver és regisztráció nélküli folytonossági és modell-eltérés audit eszköz.",
+  "lang": "hu",
+  "dir": "ltr",
+  "start_url": "./horgony-audit-v0.4.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e1a",
+  "theme_color": "#0b0e1a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

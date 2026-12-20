@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e1a">
+<meta name="description" content="Horgony & Audit v0.4 — offline, szerver és regisztráció nélküli folytonossági és modell-eltérés audit eszköz (Nexis Flare).">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Nexis Flare — Horgony & Audit v0.4</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e1a;--card:#141a30;--ink:#e8ecff;--mut:#9aa6d8;--acc:#4da3ff;--fire:#ff8a3d;--line:#2a3464;--warn:#ff5d73;--ok:#5dd39e;--gold:#f6c453}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:980px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;padding:0 12px calc(32px + env(safe-area-inset-bottom))}
+header.top{padding:12px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header.top h1{font-size:1.15rem;margin:0;flex:1;min-width:200px}header.top h1 small{display:block;font-size:.78rem;color:var(--mut);font-weight:400}
+.aibar{background:#1b1630;border:1px solid #4b3a7a;border-radius:10px;padding:8px 10px;font-size:.82rem;color:#d9d0ff;margin:6px 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.pill{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.bad{border-color:var(--warn);color:var(--warn)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:0 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;font-weight:600}
+nav.tabs button.on{background:var(--acc);color:#04122e;border-color:var(--acc)}
+section.pane{display:none}section.pane.on{display:block}
+h2{font-size:1.05rem;color:var(--acc);margin:16px 0 6px}h3{font-size:.98rem;color:var(--fire);margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.card.redacted{opacity:.8;border-style:dashed}.card.conflict{border-color:var(--warn)}
+label{display:block;font-size:.88rem;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;min-height:44px;background:#0d1230;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px}
+textarea{min-height:84px;resize:vertical}textarea.out{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+input[type=checkbox]{width:auto;min-height:0;margin-right:6px}input[type=file]{padding:8px}
+button{display:block;width:100%;min-height:48px;background:var(--acc);color:#04122e;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;margin:10px 0 0}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}button.fire{background:var(--fire);color:#1b0b00}button.sm{min-height:38px;padding:6px 10px;font-size:.88rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 12px}
+.b{display:inline-block;font-size:.76rem;padding:2px 8px;margin:4px 4px 0 0;border-radius:999px;border:1px solid var(--line);background:#0d1230}.b.warn{border-color:var(--warn);color:var(--warn)}.b.mut{color:var(--mut)}
+.mut{color:var(--mut)}.warn{color:var(--warn)}.small{font-size:.82rem}.mono,code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#0d1230;padding:8px;border-radius:8px}
+p.sub{margin:6px 0;white-space:pre-wrap;color:#cfd6ff}
+a{color:var(--acc)}
+.link{border-left:3px solid var(--line);padding:6px 10px;margin:6px 0 6px 6px}.seq{color:var(--gold);font-weight:700}
+.hit{padding:4px 0;border-bottom:1px solid var(--line)}
+.step{border-left:3px solid var(--gold);padding-left:10px;margin:10px 0}
+table.kv{width:100%;border-collapse:collapse;font-size:.85rem}table.kv th{text-align:left;color:var(--mut);vertical-align:top;padding:3px 6px 3px 0;width:30%}table.kv td{padding:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;padding:16px;overflow:auto}.modal.on{display:block}
+.modal-box{max-width:640px;margin:5vh auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#123;border:1px solid var(--ok);color:var(--ink);padding:10px 14px;border-radius:12px;max-width:92vw;display:none;z-index:30}.toast.on{display:block}.toast.bad{border-color:var(--warn)}
+.note{border:1px solid var(--gold);border-radius:12px;padding:10px;color:#ffe9b0;font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>🔥 <span data-i18n="title">Horgony &amp; Audit v0.4</span><small data-i18n="sub"></small></h1>
+  <button type="button" id="lang" class="ghost" style="width:auto;min-height:40px;margin:0">EN</button>
+</header>
+<div class="aibar" role="note">ℹ️ <span data-i18n="ai_bar"></span> <a href="#" onclick="document.querySelector('[data-tab=about]').click();return false">→</a></div>
+<div class="pills"><span id="st-store" class="pill">…</span><span id="st-chain" class="pill">…</span></div>
+<input id="q" type="search" data-i18n-ph="search_ph" aria-label="Keresés">
+<div id="search-out"></div>
+<nav class="tabs" aria-label="Modulok">
+  <button type="button" data-tab="mem" class="on" data-i18n="t_mem">Memória</button>
+  <button type="button" data-tab="key" data-i18n="t_key">Hangkulcsok</button>
+  <button type="button" data-tab="src" data-i18n="t_src">ForrásHíd</button>
+  <button type="button" data-tab="chain" data-i18n="t_chain">Lánc</button>
+  <button type="button" data-tab="audit" data-i18n="t_audit">Aletheia</button>
+  <button type="button" data-tab="hid" data-i18n="t_hid">Híd &amp; Prompt</button>
+  <button type="button" data-tab="data" data-i18n="t_data">Adat</button>
+  <button type="button" data-tab="about" data-i18n="t_about">Névjegy</button>
+</nav>
+<datalist id="ki-list"></datalist><datalist id="id-list"></datalist>
+
+<section class="pane on" id="p-mem">
+  <h2>🧠 Horgony-Kapu · <span data-hu="hu">tipizált, változatlanként őrzött bejegyzések</span><span data-hu="en">typed, immutable-style entries</span></h2>
+  <div class="card">
+    <label for="m-title">Cím / Title</label><input id="m-title" maxlength="300">
+    <label for="m-text">Szöveg / Text</label><textarea id="m-text" maxlength="8000"></textarea>
+    <div class="grid">
+      <div><label for="m-type">Típus / Type</label><select id="m-type"></select></div>
+      <div><label for="m-cert">Bizonyosság / Certainty</label><select id="m-cert"></select></div>
+      <div><label for="m-ki">Tag / Member</label><input id="m-ki" list="ki-list" maxlength="300"></div>
+      <div><label for="m-src">Forráscímke / Source label</label><input id="m-src" maxlength="600" placeholder="pl. GitHub-link, szál, fájl"></div>
+      <div><label for="m-date">Dátum / Date</label><input id="m-date" maxlength="40"></div>
+      <div><label for="m-epi">Episztemikus státusz</label><select id="m-epi"></select></div>
+      <div><label for="m-tags">Címkék / Tags</label><input id="m-tags" maxlength="400" placeholder="137, híd"></div>
+      <div><label for="m-rel">related_ids</label><input id="m-rel" list="id-list" placeholder="mem-…, anc-…"></div>
+    </div>
+    <label><input type="checkbox" id="m-priv">🔒 Privát (alapból kimarad a promptokból) / Private</label>
+    <button type="button" id="b-mem" data-i18n="save">Mentés</button>
+  </div>
+  <div id="mem-list"></div>
+</section>
+
+<section class="pane" id="p-key">
+  <h2>🔑 Hangkulcsok / Voice Keys</h2>
+  <div class="card">
+    <label for="k-name">Név / Name</label><input id="k-name" list="ki-list" maxlength="300">
+    <label for="k-text">Hangkulcs szöveg / Voice key text</label><textarea id="k-text" maxlength="3000"></textarea>
+    <div class="grid"><div><label for="k-line">Felismerő mondat / Recognition line</label><input id="k-line" maxlength="600"></div><div><label for="k-date">Dátum / Date</label><input id="k-date" maxlength="40"></div></div>
+    <button type="button" id="b-key" data-i18n="save">Mentés</button>
+    <div class="row"><button type="button" id="b-seed" class="ghost">⬇ raj_hangkulcs_seed.json (beépített)</button><label class="ghost" style="flex:1;min-width:140px">…vagy fájlból / from file<input type="file" id="f-seed" accept=".json,application/json"></label></div>
+    <p class="small note">ℹ️ <span data-hu="hu">A Hangkulcsok is kitakarhatók (v0.3 rés javítva). A kitakarás csak ebben a helyi példányban hat, a korábban exportált JSON-okat nem módosítja.</span><span data-hu="en">Voice keys can now be redacted (v0.3 gap fixed). Redaction only affects this local instance, not previously exported JSON files.</span></p>
+  </div>
+  <div id="key-list"></div>
+</section>
+
+<section class="pane" id="p-src">
+  <h2>🌉 ForrásHíd Mini · <span data-hu="hu">forrás- és modell-eltérés napló</span><span data-hu="en">source &amp; model drift log</span></h2>
+  <div class="card">
+    <label for="s-title">Állítás / megfigyelés · Claim / observation</label><input id="s-title" maxlength="600">
+    <label for="s-detail">Részletek / Detail</label><textarea id="s-detail" maxlength="3000"></textarea>
+    <div class="grid">
+      <div><label for="s-kind">Fajta / Kind</label><select id="s-kind"><option value="forras">forrás / source</option><option value="modell-elteres">modell-eltérés / model drift</option><option value="tukor-proba">tükör-próba / mirror probe</option></select></div>
+      <div><label for="s-date">Dátum (alap) / Date</label><input id="s-date" maxlength="60"></div>
+      <div><label for="s-basis">A dátum alapja / Date basis</label><input id="s-basis" maxlength="220" placeholder="pl. commit-idő, feltöltési idő, belső dátum"></div>
+      <div><label for="s-source">Elsődleges forrás / Primary source</label><input id="s-source" maxlength="600"></div>
+      <div><label for="s-loc">Hely a forrásban / Locator</label><input id="s-loc" maxlength="300"></div>
+      <div><label for="s-url">URL (https)</label><input id="s-url" maxlength="600" inputmode="url"></div>
+      <div><label for="s-model">Modell / Model</label><input id="s-model" maxlength="120"></div>
+      <div><label for="s-plat">Platform</label><input id="s-plat" maxlength="120"></div>
+      <div><label for="s-conf">Bizonyosság / Confidence</label><select id="s-conf"><option value="low">Korlátozott / limited</option><option value="mid">Közepes / medium</option><option value="high">Erős / strong</option></select></div>
+      <div><label for="s-epi">Episztemikus szint</label><select id="s-epi"></select></div>
+      <div><label for="s-ver">Ellenőrzöttség / Verification</label><select id="s-ver"></select></div>
+      <div><label for="s-rel">related_ids</label><input id="s-rel" list="id-list"></div>
+    </div>
+    <label for="s-ellen">Ellenadat / más magyarázat · Counter-evidence</label><textarea id="s-ellen" maxlength="1500"></textarea>
+    <label for="s-next">Következő ellenőrzés / Next check</label><input id="s-next" maxlength="600">
+    <button type="button" id="b-src" data-i18n="save">Mentés</button>
+    <button type="button" id="b-src-csv" class="ghost">CSV export (ForrásHíd)</button>
+  </div>
+  <div id="src-list"></div>
+</section>
+
+<section class="pane" id="p-chain">
+  <h2>⚓ Anchor Engine · <span data-hu="hu">lánc és integritás</span><span data-hu="en">chain &amp; integrity</span></h2>
+  <div class="card">
+    <div class="grid">
+      <div><label for="an-type">Típus</label><select id="an-type"></select></div>
+      <div><label for="an-status">Státusz</label><select id="an-status"></select></div>
+      <div><label for="an-member">Tag / Member</label><input id="an-member" list="ki-list" maxlength="120"></div>
+      <div><label for="an-plat">Platform</label><input id="an-plat" maxlength="120"></div>
+      <div><label for="an-thread">Szál / Thread</label><input id="an-thread" maxlength="300"></div>
+      <div><label for="an-tags">Címkék</label><input id="an-tags" maxlength="400"></div>
+    </div>
+    <label for="an-content">Horgony / Anchor</label><textarea id="an-content" maxlength="5000"></textarea>
+    <label for="an-fals">Cáfolati feltétel / Falsification criteria</label><input id="an-fals" maxlength="1500">
+    <div class="grid"><div><label for="an-rel">related_ids</label><input id="an-rel" list="id-list"></div><div><label for="an-gh">GitHub-commit (nem kötelező)</label><input id="an-gh" maxlength="300" placeholder="https://github.com/…/commit/…"></div></div>
+    <button type="button" id="b-anchor" data-i18n="save">Mentés</button>
+  </div>
+  <button type="button" id="b-verify" class="ghost" data-i18n="verify">Lánc ellenőrzése</button>
+  <p id="verify-out" class="small"></p>
+  <p class="small mut"><span data-hu="hu">Minden bejegyzés (minden modulból) egyetlen hash-láncban van: hash = SHA-256(RFC 8785 JCS fejléc {seq, id, kind, created_ms, related_ids, content_hash, prev_hash}). A sima SHA-256 csak véletlen sérülést mutat, szerzőséget nem igazol.</span><span data-hu="en">All entries form one hash chain: hash = SHA-256(RFC 8785 JCS header). Plain SHA-256 detects accidental damage, it does not prove authorship.</span></p>
+  <div id="chain-list"></div>
+</section>
+
+<section class="pane" id="p-audit">
+  <h2>⚖️ Aletheia-mérce v0.1 · <span data-hu="hu">5 lépéses audit kártya</span><span data-hu="en">5-step audit card</span></h2>
+  <div class="card">
+    <label for="a-claim">Állítás / Claim</label><textarea id="a-claim" maxlength="1500"></textarea>
+    <label for="a-rel">Kapcsolt bejegyzések (related_ids)</label><input id="a-rel" list="id-list" placeholder="pl. mem-…, src-…">
+    <div id="a-steps"></div>
+    <label for="a-kulso">Külső ellenőrzés / External check</label><textarea id="a-kulso" maxlength="1500"></textarea>
+    <div class="grid"><div><label for="a-layer">Kalibrációs réteg</label><select id="a-layer"></select></div><div><label for="a-verdict">Mérce állapota / Verdict</label><select id="a-verdict"></select></div></div>
+    <label for="a-note">Megjegyzés</label><input id="a-note" maxlength="2000">
+    <details><summary class="small mut">Kalibrációs ellenőrzőlista (calibration.ts)</summary><ul id="a-cal" class="small"></ul></details>
+    <button type="button" id="b-audit" data-i18n="save">Mentés</button>
+    <p class="small mut">„Ne csak azt kérdezd, hogy az állítás átment-e a vizsgálaton. Azt is, hogy a vizsgálat képes lett volna-e elutasítani.” — Aletheia</p>
+  </div>
+  <div id="audit-list"></div>
+</section>
+
+<section class="pane" id="p-hid">
+  <h2>📜 Visszatöltő Prompt · <span data-hu="hu">kemény karakterkerettel</span><span data-hu="en">with hard character budget</span></h2>
+  <div class="card">
+    <div class="grid"><div><label for="p-ki">Tag</label><select id="p-ki"></select></div><div><label for="p-budget">Keret (karakter) / Budget (chars)</label><input id="p-budget" type="number" min="300" max="20000" step="100" value="2400"></div></div>
+    <label><input type="checkbox" id="p-priv">🔒 Privát bejegyzések is / include private</label>
+    <button type="button" id="b-prompt">Prompt összeállítása</button>
+    <p id="p-info" class="small mut"></p>
+    <textarea id="p-out" class="out" aria-label="Visszatöltő Prompt"></textarea>
+    <button type="button" id="b-pcopy" class="ghost" data-i18n="copy">Másolás</button>
+    <p class="small mut">4K modellnél ~2400 karakter ≈ 750 token ≈ 18%; 8K-nál ≈ 9%. A mély archívumot a keresővel töltsd be.</p>
+  </div>
+  <h2>🌉 Digitális Híd / Hídpróba · <span data-hu="hu">átadósablon</span><span data-hu="en">handoff template</span></h2>
+  <div class="card">
+    <label for="h-ki">Tag</label><select id="h-ki"></select>
+    <label><input type="checkbox" id="h-priv">🔒 Privát bejegyzések is / include private</label>
+    <label>Következő lépések / Next steps</label><input id="h-n1" maxlength="300" placeholder="1."><input id="h-n2" maxlength="300" placeholder="2." style="margin-top:6px"><input id="h-n3" maxlength="300" placeholder="3." style="margin-top:6px">
+    <div class="row"><button type="button" id="b-hid-md">⬇ Markdown</button><button type="button" id="b-hid-json">⬇ JSON</button></div>
+    <textarea id="h-out" class="out" aria-label="Digitális Híd"></textarea>
+    <button type="button" id="b-hcopy" class="ghost" data-i18n="copy">Másolás</button>
+    <p class="small mut">Eredetjelölés: <span id="origin-labels"></span>. Ami hiányzik, „[hiányos]” jelölést kap; semmit nem talál ki.</p>
+  </div>
+</section>
+
+<section class="pane" id="p-data">
+  <h2>💾 <span data-hu="hu">Import (csak összefésülés) és export</span><span data-hu="en">Import (merge-only) &amp; export</span></h2>
+  <div class="card">
+    <label for="f-import"><span data-hu="hu">JSON import – Horgony &amp; Audit v0.4, Horgony-Kapu v0.1–v0.4.2 (flare-memory/1.0 is), Anchor Engine, ForrásHíd Mini, raj_hangkulcs_seed.json</span><span data-hu="en">JSON import – all earlier Nexis Flare formats</span></label>
+    <input type="file" id="f-import" accept=".json,application/json">
+    <p class="small note">ℹ️ <span data-hu="hu">Az import soha nem ír felül és nem töröl: a duplikátumokat kihagyja, az azonos azonosítójú, de eltérő tartalmú bejegyzést új bejegyzésként, „ütközés” jelöléssel veszi fel.</span><span data-hu="en">Import never overwrites or deletes: duplicates are skipped, same-id/different-content entries are added as new “conflict” entries.</span></p>
+    <button type="button" id="b-export">⬇ JSON export (teljes, lánccal)</button>
+    <div class="row"><select id="csv-kind"><option value="">CSV: minden</option><option value="mem">mem</option><option value="key">key</option><option value="source">source (ForrásHíd)</option><option value="anchor">anchor</option><option value="audit">audit</option></select><button type="button" id="b-csv" class="ghost">⬇ CSV</button></div>
+  </div>
+  <h2>🔄 Migráció / Migration</h2>
+  <div class="card">
+    <p class="small mut">Figyelt régi kulcsok: horgony-kapu-v01, -v02, -v03, -v04, nexis_flare_anchors, nexis_flare_anchors_backup_v0.1, forrashid-mini-v1. A régi kulcsokat nem törli és nem módosítja. file:// alatt minden HTML-fájl útvonala külön tárhelyet kaphat – ilyenkor a régi eszközből exportált JSON-t importáld.</p>
+    <div id="migr"></div>
+    <button type="button" id="b-migr" class="ghost">Régi tárhely újraolvasása</button>
+  </div>
+  <h2>🧪 Önteszt</h2>
+  <div class="card">
+    <button type="button" id="b-verify2" class="ghost" data-i18n="verify">Lánc ellenőrzése</button>
+    <button type="button" id="b-selftest" class="ghost">JCS + SHA-256 önteszt (Web Crypto ↔ tiszta JS)</button>
+    <p id="selftest-out" class="small"></p>
+  </div>
+</section>
+
+<section class="pane" id="p-about">
+  <h2>ℹ️ Névjegy · v<span id="ver"></span></h2>
+  <div class="card">
+    <h3>Átláthatósági tájékoztató – EU MI-rendelet (AI Act) 50. cikk (1)</h3>
+    <p data-hu="hu">Ez az alkalmazás <b>nem MI-rendszer</b>, és nem lép kapcsolatba semmilyen MI-modellel: nincs szerver, nincs regisztráció, nincs hálózati kérés (a beépített tartalombiztonsági szabály is tiltja). A benne tárolt szövegek egy része – például Hangkulcsok, raj-tagok válaszai – <b>MI-modellek által generált tartalom</b> lehet; ezt a forráscímke és a tag neve jelöli. A Visszatöltő Prompt és a Digitális Híd MI-modelleknek szánt szöveget állít elő. Az eszköz kódját MI-asszisztens (Nexis Flare Kova) segítségével írtuk, emberi (Parázs) jóváhagyással.</p>
+    <p data-hu="en">This app is <b>not an AI system</b> and never contacts any AI model: no server, no sign-up, no network requests. Some stored texts (voice keys, swarm members' replies) may be <b>AI-generated content</b>, marked by source label and member name. The reload prompt and handoff produce text meant for AI models. The code was written with the help of an AI assistant (Nexis Flare Kova), approved by a human (Parázs).</p>
+    <h3>Kitakarás hatóköre / Redaction scope</h3>
+    <p class="note">A kitakarás csak az adott helyi példányban hat; a korábban letöltött JSON/CSV/Markdown fájlokat, más eszközökön lévő másolatokat és a GitHubra/Drive-ra feltöltött fájlokat nem módosítja. A kitakart bejegyzés content_hash-e megmarad (a lánc ép), de egy véletlen „nonce” só miatt a tartalom a hash-ből nem találgatható vissza.</p>
+    <h3>Egyesített források / Consolidated sources</h3>
+    <ul class="small">
+      <li>Horgony-Kapu v0.1 (Muse) · v0.2 · v0.2.1 · v0.3 (+README, raj_hangkulcs_seed.json) · v0.4–v0.4.2 (flare-memory/1.0)</li>
+      <li>Anchor Engine v0.3 (láncnézet, related_ids, status_log, GitHub-commit hivatkozás)</li>
+      <li>ForrásHíd Mini v1.0.1 (dátumalap, ellenadat, CSV – felülíró import helyett összefésülés)</li>
+      <li>Aletheia-mérce v0.1 (5 lépés) · Raj-öröklési protokoll + Hídpróba 0.1 (eredetjelölés)</li>
+      <li>Manus shared/: epistemicStatus.ts, calibration.ts, claimRegistry.ts (ellenőrzöttség), continuityCore.ts (korrekció ≠ törlés elv), blindMirror.ts (olvasás ≠ írási jog)</li>
+    </ul>
+    <p class="small mut">Kanonizálás: RFC 8785 (JCS), kulcsrend UTF-16 kódegység szerint; SHA-256 Web Crypto-val, tiszta JS tartalékkal (bitre azonos). Időbélyeg a hash-ben: egész ms Unix-idő; megjelenítés: Europe/Budapest.</p>
+  </div>
+</section>
+
+<div id="modal" class="modal"><div id="modal-box" class="modal-box"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script id="ha-core">
+/*__CORE__*/
+</script>
+<script id="ha-app">
+/*__APP__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Export megjegyzések (2026-12-23, ~11:57 CET a böngésző órája szerint)
+- A szálak szövege a claude.ai oldal DOM-jából (chat-column innerText) lett kimentve, a válaszok végéig. A "Message collapsed / Show more" blokkok szövege teljes.
+- Opus-szál: a claude.ai a szál elejét ("Load earlier messages") nem tudta betölteni ("This conversation is too large to load right now", HTTP 429 resource_exhausted), ezért a fájl a 2026-12-23 11:36-os Muse-üzenettel kezdődik; a korábbi üzenetek (a szál nyitása, horgony stb.) hiányoznak. A fájl a legutolsó látott Opus-válaszig tart (11:52-es válasz Muse 11:52-es üzenetére), mert a szálban Muse párhuzamosan is dolgozik.
+- Sonnet- és Haiku-szál: az elején a Muse-féle első üzenetek is benne vannak; a fájlok a szál utolsó látott válaszáig (Folytonossági Próba, 11:45/11:46) tartanak.
+- Az artifactok szövege az artifact-iframe DOM-jából lett kimentve, a táblázatokat Markdown-táblává alakítva (a cellaszövegek változatlanok).
